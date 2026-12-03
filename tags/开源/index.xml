@@ -6,7 +6,22 @@
     <description>Recent content in 开源 on 谷粒 kuhung</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 23 Oct 2026 00:05:00 +0800</lastBuildDate><atom:link href="https://kuhung.me/tags/%E5%BC%80%E6%BA%90/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Thu, 03 Dec 2026 10:55:00 +0800</lastBuildDate><atom:link href="https://kuhung.me/tags/%E5%BC%80%E6%BA%90/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Lumine 2：纯视觉接管键鼠、单卡 5090 跑 3A，从游戏研发视角看值不值得跟？</title>
+      <link>https://kuhung.me/posts/lumine-2-vision-game-agent-review/</link>
+      <pubDate>Thu, 03 Dec 2026 10:55:00 +0800</pubDate>
+      
+      <guid>https://kuhung.me/posts/lumine-2-vision-game-agent-review/</guid>
+      <description>就在今天，有个叫 Lumine 2 的开源游戏 AI 放出来了。 它能通过视觉判断、直接接管键盘鼠标，在单张 RTX 5090 上跑 3A 游戏，不接游戏接口也不读内存。 我第一次接触到它是在朋友圈，因为里面有位署名作者是我认识的兄弟。 我之所以对它比较感兴趣，是因为之前在前公司的时候，我们内部也提过类似的想法。 当时我们觉得，这方面开发需要项目组单独拆人力来支持，整件事做得很重，受制于人力和资源，加上业务方的 OKR 计划，最后暂时搁浅了。 而它当时能看到的预期收益，主要是解放一部分测试人力，或者模拟玩家，把人工容易忽略的边角问题测出来。
+宣传效果与局限 先看它宣传出来的效果。 它会讲自己把《赛博朋克 2077》打通了，比人类通关时间还快。 当然比人类快了，人类大部分时间是在自由世界里做探索，对比意义其实有限。 就像我现在玩 GTA 6，按在线时长早该往后推好几章了，但我现在还在第三章到处闲逛呢。
+另外我更关注它在训练样本以外的拟合能力。 有训练样本没错，但我们还是希望它解决新玩法、新机制上的问题，单纯跑重复性工作对现有项目意义不大。 所以它测了一下《赛博朋克 2077》的资料片《往日之影》，据说效果也还不错。
+它还打通了很多别的游戏，比如《原神》的蒙德主线花了 14 个多小时。 我记得之前《原神》蒙德主线好像是 7 个小时还是怎么的，反正没有这么长。 我也看了一下他们的宣传视频，基本会忽略掉一些采集类的工作和支线，就跟着主线跑完了。 但从游戏设计角度出发，为了丰富内容，可能还是希望玩家体验更多支线性的东西。 这跟它的奖励函数也有关系：如果奖励的是通关，模型肯定会尽量推主线，至于角色养成、武器养成，可能就没有被照顾到。
+整体看下来，我觉得他们一个突出的贡献，是把键鼠操作和视觉能力结合起来了；而短板很明确，就是上下文短，打着打着容易忘事。
+数据、训练与成本账 再看之前同类型的项目。 谷歌的 SIMA 2 和字节之前的 Game-TARS 都是闭源的，也没办法在单张消费级显卡上跑。 开源的 NitroGen 是从网上抓游戏视频抠手柄操作。 Lumine 2 走的方法是找玩家标注，把主线换不同的人打通了 5 轮左右，现在开源了 8,788 小时、41 TB 的数据。
+项目 开源状态 数据来源 硬件运行门槛 SIMA 2（Google） 闭源 闭源 无法在单张消费级显卡运行 Game-TARS（字节） 闭源 超 500B tokens、超 2 万小时 无法在单张消费级显卡运行 NitroGen 开源 网上抓取游戏视频抠手柄操作 依赖视频序列 Lumine 2 代码与权重 Apache 2.</description>
+    </item>
+    
     <item>
       <title>别再对着一长串任务打字了：用拖拽看板接管 Coding Agent 的执行顺序</title>
       <link>https://kuhung.me/posts/hang2la-visual-priority-alignment-for-coding-agents/</link>

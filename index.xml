@@ -5,8 +5,17 @@
     <description>Recent content in 谷粒 kuhung on 谷粒 kuhung</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 22 Nov 2026 16:01:52 +0800</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 10:55:00 +0800</lastBuildDate>
     <atom:link href="https://kuhung.me/" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Posts</title>
+      <link>https://kuhung.me/posts/</link>
+      <pubDate>Thu, 03 Dec 2026 10:55:00 +0800</pubDate>
+      
+      <guid>https://kuhung.me/posts/</guid>
+      <description></description>
+    </item>
     
     <item>
       <title>Kuhung 产品隐私政策与支持 / Privacy Policy &amp; Support</title>
@@ -721,15 +730,6 @@
 &lt;p&gt;&lt;strong&gt;全部文章&lt;/strong&gt;：&lt;a href=&#34;https://kuhung.me/posts/&#34;&gt;https://kuhung.me/posts/&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;思维导图合集&lt;/strong&gt;：&lt;a href=&#34;https://kuhung.me/tags/mindmap/&#34;&gt;https://kuhung.me/tags/mindmap/&lt;/a&gt;&lt;/p&gt;
 </description>
-    </item>
-    
-    <item>
-      <title>Posts</title>
-      <link>https://kuhung.me/posts/</link>
-      <pubDate>Sun, 22 Nov 2026 16:01:52 +0800</pubDate>
-      
-      <guid>https://kuhung.me/posts/</guid>
-      <description></description>
     </item>
     
     <item>
