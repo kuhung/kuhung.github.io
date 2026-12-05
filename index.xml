@@ -829,8 +829,8 @@
 基于单步决策模型打造的生活微决策工具，输入买不买、去不去或中午吃什么，直接给出干脆裁决。&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;strong&gt;&lt;a href=&#34;https://github.com/kuhung/agy-menubar&#34;&gt;AGY Menubar：macOS 菜单栏上下文与 Token 用量监控&lt;/a&gt;&lt;/strong&gt;
-macOS 菜单栏上下文窗口与 Token 用量监控工具，支持 Google Antigravity 与 Codex 实时余量提示。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href=&#34;https://github.com/kuhung/agy-menubar&#34;&gt;AGY Menubar：macOS 菜单栏上下文与压缩预警&lt;/a&gt;&lt;/strong&gt;
+在 macOS 菜单栏以只读方式实时监控 Google Antigravity 与 OpenAI Codex 会话的上下文占用、缓存命中率与距自动压缩剩余空间，支持多会话切换与分级预警。&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;h2 id=&#34;量化与金融&#34;&gt;量化与金融&lt;/h2&gt;
