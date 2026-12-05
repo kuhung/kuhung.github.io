@@ -828,6 +828,10 @@
 &lt;p&gt;&lt;strong&gt;&lt;a href=&#34;https://askjev.kuhung.me/&#34;&gt;Ask Jev（问问 Jev）：专治纠结的复古微决策管家&lt;/a&gt;&lt;/strong&gt;
 基于单步决策模型打造的生活微决策工具，输入买不买、去不去或中午吃什么，直接给出干脆裁决。&lt;/p&gt;
 &lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href=&#34;https://github.com/kuhung/agy-menubar&#34;&gt;AGY Menubar：macOS 菜单栏上下文与 Token 用量监控&lt;/a&gt;&lt;/strong&gt;
+macOS 菜单栏上下文窗口与 Token 用量监控工具，支持 Google Antigravity 与 Codex 实时余量提示。&lt;/p&gt;
+&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h2 id=&#34;量化与金融&#34;&gt;量化与金融&lt;/h2&gt;
 &lt;ul&gt;
@@ -940,7 +944,7 @@ iPhone 录音超过 300M 就传不进 NotebookLM，这个工具压完就能传�
 一张无限延伸的点阵手写草稿纸，支持 Apple Pencil 防手掌误触、停笔就地浮现手写体 AI 批注、高清笔记导出与跨设备云同步。&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;strong&gt;&lt;a href=&#34;https://mao.waitlistai.cc/&#34;&gt;每日猜猫病：兽医诊断小游戏&lt;/a&gt;&lt;/strong&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href=&#34;https://www.caimaobing.com/&#34;&gt;每日猜猫病：兽医诊断小游戏&lt;/a&gt;&lt;/strong&gt;
 扮演兽医，通过对话和症状图片，在限定回合内判断猫可能得了什么病。&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
