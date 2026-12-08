@@ -5,13 +5,13 @@
     <description>Recent content in 谷粒 kuhung on 谷粒 kuhung</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 03 Dec 2026 10:55:00 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 18:00:16 +0800</lastBuildDate>
     <atom:link href="https://kuhung.me/" rel="self" type="application/rss+xml" />
     
     <item>
       <title>Posts</title>
       <link>https://kuhung.me/posts/</link>
-      <pubDate>Thu, 03 Dec 2026 10:55:00 +0800</pubDate>
+      <pubDate>Tue, 08 Dec 2026 18:00:16 +0800</pubDate>
       
       <guid>https://kuhung.me/posts/</guid>
       <description></description>
@@ -874,10 +874,6 @@
 把小说里的人物、门派、地点和事件整理成可交互的关系网，用来看清一部长篇里谁和谁是什么关系。&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;strong&gt;&lt;a href=&#34;https://llm-graph.vercel.app&#34;&gt;LLM Graph：大模型技术演进图谱&lt;/a&gt;&lt;/strong&gt;
-一图看懂大模型行业全貌。直观梳理主流模型、底层技术、核心机构与顶尖研究者之间的演进网络。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
 &lt;p&gt;&lt;strong&gt;&lt;a href=&#34;https://meg.kuhung.me&#34;&gt;后室档案终端 M.E.G.&lt;/a&gt;&lt;/strong&gt;
 后室（Backrooms）设定资料的离线镜像，收录层级与实体档案，也可以开始一次 NOCLIP 漫游。终端风格界面。&lt;/p&gt;
 &lt;/li&gt;
@@ -899,14 +895,6 @@
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;&lt;a href=&#34;https://mpeg-zip.vercel.app&#34;&gt;MPEG Zip：苹果录音在线压缩&lt;/a&gt;&lt;/strong&gt;
 iPhone 录音超过 300M 就传不进 NotebookLM，这个工具压完就能传。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;strong&gt;&lt;a href=&#34;https://cover-editor.vercel.app&#34;&gt;Cover Editor：播客封面编辑器&lt;/a&gt;&lt;/strong&gt;
-上传背景图、改标题、实时预览，导出适配各平台的多种比例封面。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;strong&gt;&lt;a href=&#34;https://sub-player-ebon.vercel.app&#34;&gt;SubPlayer：带字幕的播客播放器&lt;/a&gt;&lt;/strong&gt;
-字幕和音频波形同步显示，做字幕校对和听力精读都合适。&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;&lt;a href=&#34;https://podcast.kuhung.me&#34;&gt;Podcast RSS Feed：播客订阅源托管&lt;/a&gt;&lt;/strong&gt;

@@ -6,7 +6,26 @@
     <description>Recent content in Chrome插件 on 谷粒 kuhung</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 16 Sep 2026 23:47:12 +0800</lastBuildDate><atom:link href="https://kuhung.me/tags/chrome%E6%8F%92%E4%BB%B6/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Tue, 08 Dec 2026 18:00:16 +0800</lastBuildDate><atom:link href="https://kuhung.me/tags/chrome%E6%8F%92%E4%BB%B6/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>一个 AI Slop 过滤器的复盘回顾：Baku for X AI slop</title>
+      <link>https://kuhung.me/posts/a-review-for-ai-slop-baku/</link>
+      <pubDate>Tue, 08 Dec 2026 18:00:16 +0800</pubDate>
+      
+      <guid>https://kuhung.me/posts/a-review-for-ai-slop-baku/</guid>
+      <description>最近几个月刷 X 时，推文的评论区经常可以看见 AI 回复。特别是马斯克开放了蓝 V 的收益，不少为了领工资的号都在下面瞎发评论，还美其名曰用 XX bot 搞钱。为了对轰，我做了一个叫「静貘（Baku）」的浏览器扩展，把这类内容在页面内直接折叠。
+这个事情的诱因是马斯克开放了蓝 V 的收益。不少之前搞灰产的账号，现在转过来发垃圾内容。不少教程教大家用大肥鱼在评论区蹭热度。总之体感非常不好。信息密度显著降低，人味儿减少。这个时候意识到不少社交平台禁止用 AI 发帖、禁止用 AI 评论的必要性。
+好在我们有一些技术手段能够和它对抗。特别是 9 月份以来，类 Jev 的决策模型成本大幅下降。我们之前惯用的方式，在公司里面做垃圾内容识别，用的是文本模型+规则。当然 X 这个系统本身也会有一些屏蔽词，但它都是基于关键词的。比如常见的「万达广场」什么的，一般都是黑灰产引流用的。这些方式也有局限：无法识别这些 AI 生成的内容，因为 AI 生成的内容多样性更高。个人来训练模型成本上也不划算。
+开动之前，我们要先弄清楚，AI 内容、垃圾回复一般是什么样子的。
+常见干扰 一条热门内容的评论区，常常会有很多真人的切身回复。即使是玩梗，也让评论区生态更加多样。之前的垃圾回复，一般都是固定模式。顶多换些非主流的关键词，人能看出来，规则匹配不上。
+但现在不一样了。AI 回复的内容会和帖子的主题内容高度相关。不过 AI 有一个显著特点，它的信息增益为零。它没办法提出一些新的观点，它只是随声附和。比如一条 AI 资讯下面：
+重复讲了一下该资讯的主题，甚至还只是第一段的主旨； 介绍用「xxx + Obsidian 搭第二大脑」的四步教程； 以「震惊瘫坐？！」开头的行业新闻搬运； 脱离上下文的通用消息，比如万达广场 这类回复基本上没有任何信息增益。没有人想回复一条 AI 的内容。有时候想直接屏蔽这个账号，你也拿不准这东西到底是一次性的还是怎么样的。你说直接拉黑，又手动划不过来。就为了一条 AI 内容去点开看主页，然后回来拉黑，不是一个很轻松的事情，需要动脑子。
+这个事情完全可以交给 AI，用 AI 对轰 AI。这就是这个产品的出发点。直接给决策模型输入原帖和评论区，让模型来判断评论是不是属于 AI 回复。
+这个产品的设计思路是单纯屏蔽，不改变账号本身的原有关系。我们屏蔽内容还是屏蔽账号，都和账号本身没有关系。它更快，也不需要我们人工去做判断。
+这个产品从 3 周前上线以来，我们有一些数据收获。
+数据回收 过去三周，我就发了篇文章，介绍了一下这件事情，发了一些信息流，官网在搜索引擎有少许曝光。截至 2026 年 12 月 8 日，线上商店与数据库的记录如下：</description>
+    </item>
+    
     <item>
       <title>离职后，我用 AI 做了个「不跳转网页」的产品：PageGrok 创始手记</title>
       <link>https://kuhung.me/posts/after-leaving-my-job-i-built-an-ai-that-reads-the-page-without-leaving-it-founder-notes-on-pagegrok/</link>
