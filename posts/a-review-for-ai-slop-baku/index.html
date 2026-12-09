@@ -65,7 +65,7 @@ if (!doNotTrack) {
   
   
 
-<script type="application/ld+json">{"@context":"https://schema.org","@id":"https://kuhung.me/posts/a-review-for-ai-slop-baku/","@type":"BlogPosting","articleSection":"posts","author":{"@type":"Person","name":"谷粒","sameAs":["https://x.com/kuhungio","https://github.com/kuhung","https://www.zhihu.com/people/kuhungio","https://www.xiaohongshu.com/user/profile/5c963e85000000001000a0a4","https://space.bilibili.com/48471230"],"url":"https://kuhung.me/"},"dateModified":"2026-12-08T18:00:16+08:00","datePublished":"2026-12-08T18:00:16+08:00","description":"X 水帖过滤扩展静貘（Baku）上线三周的复盘：累计判别近两万条推文、沉淀 201 个共享黑名单账号，记录蓝 V 水帖特征、误伤边界与准确率调优。","headline":"一个 AI Slop 过滤器的复盘回顾：Baku for X AI slop","inLanguage":"zh-CN","isPartOf":{"@id":"https://kuhung.me/","@type":"WebSite","name":"谷粒 kuhung"},"keywords":"Baku, Chrome插件, AI, 复盘","mainEntityOfPage":{"@id":"https://kuhung.me/posts/a-review-for-ai-slop-baku/","@type":"WebPage"},"name":"一个 AI Slop 过滤器的复盘回顾：Baku for X AI slop","publisher":{"@type":"Person","name":"谷粒","sameAs":["https://x.com/kuhungio","https://github.com/kuhung","https://www.zhihu.com/people/kuhungio","https://www.xiaohongshu.com/user/profile/5c963e85000000001000a0a4","https://space.bilibili.com/48471230"],"url":"https://kuhung.me/"},"url":"https://kuhung.me/posts/a-review-for-ai-slop-baku/","wordCount":165}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@id":"https://kuhung.me/posts/a-review-for-ai-slop-baku/","@type":"BlogPosting","articleSection":"posts","author":{"@type":"Person","name":"谷粒","sameAs":["https://x.com/kuhungio","https://github.com/kuhung","https://www.zhihu.com/people/kuhungio","https://www.xiaohongshu.com/user/profile/5c963e85000000001000a0a4","https://space.bilibili.com/48471230"],"url":"https://kuhung.me/"},"dateModified":"2026-12-08T18:00:16+08:00","datePublished":"2026-12-08T18:00:16+08:00","description":"X 水帖过滤扩展静貘（Baku）上线三周的复盘：累计判别近两万条推文、沉淀 201 个共享黑名单账号，记录蓝 V 水帖特征、误伤边界与准确率调优。","headline":"一个 AI Slop 过滤器的复盘回顾：Baku for X AI slop","inLanguage":"zh-CN","isPartOf":{"@id":"https://kuhung.me/","@type":"WebSite","name":"谷粒 kuhung"},"keywords":"Baku, Chrome插件, AI, 复盘","mainEntityOfPage":{"@id":"https://kuhung.me/posts/a-review-for-ai-slop-baku/","@type":"WebPage"},"name":"一个 AI Slop 过滤器的复盘回顾：Baku for X AI slop","publisher":{"@type":"Person","name":"谷粒","sameAs":["https://x.com/kuhungio","https://github.com/kuhung","https://www.zhihu.com/people/kuhungio","https://www.xiaohongshu.com/user/profile/5c963e85000000001000a0a4","https://space.bilibili.com/48471230"],"url":"https://kuhung.me/"},"url":"https://kuhung.me/posts/a-review-for-ai-slop-baku/","wordCount":173}</script>
 </head>
 
   
@@ -200,7 +200,7 @@ if (!doNotTrack) {
           <blockquote>
 <p>最近几个月刷 X 时，推文的评论区经常可以看见 AI 回复。特别是马斯克开放了蓝 V 的收益，不少为了领工资的号都在下面瞎发评论，还美其名曰用 XX bot 搞钱。为了对轰，我做了一个叫「静貘（Baku）」的浏览器扩展，把这类内容在页面内直接折叠。</p>
 </blockquote>
-<p>这个事情的诱因是马斯克开放了蓝 V 的收益。不少之前搞灰产的账号，现在转过来发垃圾内容。不少教程教大家用大肥鱼在评论区蹭热度。总之体感非常不好。信息密度显著降低，人味儿减少。这个时候意识到不少社交平台禁止用 AI 发帖、禁止用 AI 评论的必要性。</p>
+<p>这个事情的诱因是马斯克开放了蓝 V 的收益。不少之前搞灰产的账号，现在转过来发垃圾内容。不少教程教大家用大肥鱼在评论区蹭热度，美其名用 bot 赚收益 。总之体感非常不好。信息密度显著降低，人味儿减少。这个时候意识到不少社交平台禁止用 AI 发帖、禁止用 AI 评论的必要性。</p>
 <p>好在我们有一些技术手段能够和它对抗。特别是 9 月份以来，类 Jev 的决策模型成本大幅下降。我们之前惯用的方式，在公司里面做垃圾内容识别，用的是文本模型+规则。当然 X 这个系统本身也会有一些屏蔽词，但它都是基于关键词的。比如常见的「万达广场」什么的，一般都是黑灰产引流用的。这些方式也有局限：无法识别这些 AI 生成的内容，因为 AI 生成的内容多样性更高。个人来训练模型成本上也不划算。</p>
 <p>开动之前，我们要先弄清楚，AI 内容、垃圾回复一般是什么样子的。</p>
 <h2 id="常见干扰">常见干扰</h2>
@@ -282,6 +282,7 @@ if (!doNotTrack) {
 </ul>
 <hr>
 <p><a href="/about/">关于作者</a></p>
+<p>AI 声明： 本文 100% 纯手写</p>
 
     </div>
 
@@ -411,7 +412,7 @@ if (!doNotTrack) {
         <div class="footer-cols">
             <div class="footer-col">
                 <div class="footer-col-title">产品</div>
-                <a href="/projects/#ai-%e5%b7%a5%e5%85%b7">AI 工具</a><a href="/projects/#%e9%87%8f%e5%8c%96%e4%b8%8e%e9%87%91%e8%9e%8d">量化与金融</a><a href="/projects/#%e9%93%be%e4%b8%8a%e6%95%b0%e6%8d%ae">链上数据</a><a href="/projects/#%e7%9f%a5%e8%af%86%e5%9b%be%e8%b0%b1%e4%b8%8e%e5%8f%af%e8%a7%86%e5%8c%96">知识图谱与可视化</a><a href="/projects/#%e5%aa%92%e4%bd%93%e4%b8%8e%e5%88%9b%e4%bd%9c">媒体与创作</a><a href="/projects/#%e5%ad%a6%e4%b9%a0%e4%b8%8e%e8%b6%a3%e5%91%b3%e5%b7%a5%e5%85%b7">学习与趣味工具</a>
+                <a href="https://www.pagegrok.org/zh?utm_source=kuhung_me&amp;utm_medium=footer">PageGrok 网页总结</a><a href="/projects/#ai-%e5%b7%a5%e5%85%b7">AI 工具</a><a href="/projects/#%e9%87%8f%e5%8c%96%e4%b8%8e%e9%87%91%e8%9e%8d">量化与金融</a><a href="/projects/#%e9%93%be%e4%b8%8a%e6%95%b0%e6%8d%ae">链上数据</a><a href="/projects/#%e7%9f%a5%e8%af%86%e5%9b%be%e8%b0%b1%e4%b8%8e%e5%8f%af%e8%a7%86%e5%8c%96">知识图谱与可视化</a><a href="/projects/#%e5%aa%92%e4%bd%93%e4%b8%8e%e5%88%9b%e4%bd%9c">媒体与创作</a><a href="/projects/#%e5%ad%a6%e4%b9%a0%e4%b8%8e%e8%b6%a3%e5%91%b3%e5%b7%a5%e5%85%b7">学习与趣味工具</a>
             </div>
             <div class="footer-col">
                 <div class="footer-col-title">文章</div>
