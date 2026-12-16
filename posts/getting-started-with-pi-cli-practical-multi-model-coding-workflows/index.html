@@ -65,7 +65,7 @@ if (!doNotTrack) {
   
   
 
-<script type="application/ld+json">{"@context":"https://schema.org","@id":"https://kuhung.me/posts/getting-started-with-pi-cli-practical-multi-model-coding-workflows/","@type":"BlogPosting","articleSection":"posts","author":{"@type":"Person","name":"谷粒","sameAs":["https://x.com/kuhungio","https://github.com/kuhung","https://www.zhihu.com/people/kuhungio","https://www.xiaohongshu.com/user/profile/5c963e85000000001000a0a4","https://space.bilibili.com/48471230"],"url":"https://kuhung.me/"},"dateModified":"2026-09-15T16:54:54+08:00","datePublished":"2026-09-15T16:54:54+08:00","description":"多模型编码工具 Pi CLI 上手实测：整理常用命令行指令、会话打断回退、图片文件喂入方式，以及在真实项目中踩过的配置坑。","headline":"Pi 入门笔记：比 Codex 更自由，但也更折腾","inLanguage":"zh-CN","isPartOf":{"@id":"https://kuhung.me/","@type":"WebSite","name":"谷粒 kuhung"},"keywords":"Pi, AI工具, Vibe Coding, 多模型","mainEntityOfPage":{"@id":"https://kuhung.me/posts/getting-started-with-pi-cli-practical-multi-model-coding-workflows/","@type":"WebPage"},"name":"Pi 入门笔记：比 Codex 更自由，但也更折腾","publisher":{"@type":"Person","name":"谷粒","sameAs":["https://x.com/kuhungio","https://github.com/kuhung","https://www.zhihu.com/people/kuhungio","https://www.xiaohongshu.com/user/profile/5c963e85000000001000a0a4","https://space.bilibili.com/48471230"],"url":"https://kuhung.me/"},"url":"https://kuhung.me/posts/getting-started-with-pi-cli-practical-multi-model-coding-workflows/","wordCount":540}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@id":"https://kuhung.me/posts/getting-started-with-pi-cli-practical-multi-model-coding-workflows/","@type":"BlogPosting","articleSection":"posts","author":{"@type":"Person","name":"谷粒","sameAs":["https://x.com/kuhungio","https://github.com/kuhung","https://www.zhihu.com/people/kuhungio","https://www.xiaohongshu.com/user/profile/5c963e85000000001000a0a4","https://space.bilibili.com/48471230"],"url":"https://kuhung.me/"},"dateModified":"2026-09-15T16:54:54+08:00","datePublished":"2026-09-15T16:54:54+08:00","description":"多模型编码工具 Pi CLI 上手实测：整理常用命令行指令、会话打断回退、图片文件喂入方式，以及在真实项目中踩过的配置坑。","headline":"Pi 入门笔记：比 Codex 更自由，但也更折腾","inLanguage":"zh-CN","isPartOf":{"@id":"https://kuhung.me/","@type":"WebSite","name":"谷粒 kuhung"},"keywords":"Pi, AI工具, Vibe Coding, 多模型","mainEntityOfPage":{"@id":"https://kuhung.me/posts/getting-started-with-pi-cli-practical-multi-model-coding-workflows/","@type":"WebPage"},"name":"Pi 入门笔记：比 Codex 更自由，但也更折腾","publisher":{"@type":"Person","name":"谷粒","sameAs":["https://x.com/kuhungio","https://github.com/kuhung","https://www.zhihu.com/people/kuhungio","https://www.xiaohongshu.com/user/profile/5c963e85000000001000a0a4","https://space.bilibili.com/48471230"],"url":"https://kuhung.me/"},"url":"https://kuhung.me/posts/getting-started-with-pi-cli-practical-multi-model-coding-workflows/","wordCount":546}</script>
 </head>
 
   
@@ -205,6 +205,9 @@ if (!doNotTrack) {
 
           <p>前段时间 Claude 把我封禁了，没办法，不得不找别的路子。光凭 Codex 也满足不了每天的编码需求，需要一些不一样视角的模型来互补。Cursor 又由于莫名其妙的操作，把我这张号的 500 次变成了按消耗计费。Antigravity 之前没怎么用过，虽然把代理问题解决了，总感觉不太聪明。底子比 Codex 和 Claude 的客户端要慢好多个版本。</p>
 <p>社交媒体上关于 Pi 的讨论非常多。大半年前就听说前司内部开发还会用 Pi。我就想自己来琢磨一下，从装上到能干活，先把卡住我的问题记下来。</p>
+<blockquote>
+<p>延伸入口：如果你更想系统看 Pi 的底座机制、与同类工具的四方对比及装机扩展方案，可以直接看我整理的 <a href="https://pi.kuhung.me/">Pi Agent 中文指南</a>。</p>
+</blockquote>
 <h2 id="命令行">命令行</h2>
 <p>Pi 是一个命令行工具，简单得不能再简单。装上之后，从 Codex、Claude 的 GUI 过来的人，第一个疑惑往往是：文件怎么看？我也搜过有没有第三方客户端，结论是不用。有人推荐 <a href="https://github.com/can1357/oh-my-pi">oh-my-pi</a>，我的想法是从零开始，做一个更高度自定义的，所以没用它。后面都从最基础的 Pi 开始。</p>
 <p>安装、卸载不做重复介绍，直接去 <a href="https://pi.dev/">pi.dev</a> 下载就行。装完第一件事是登录。一种是走第三方客户端，推个网页认证。我把 Codex、Antigravity 和 Cursor 三个都登上去了。后面两个没有默认预装插件，网上找其他人开发的就行。Cursor 要注意，要装非 backend 的那款，backend 那款鉴权方式不一样。</p>
