@@ -202,7 +202,7 @@ if (!doNotTrack) {
 <h2 id="外部主动触发">外部主动触发</h2>
 <p>除了 workflow 里自带的 <code>schedule</code>，还可以用第三方 cron 从仓库外 dispatch，相对更可控。调研阶段我主要用 <a href="https://antigravity.google/">Google Antigravity</a> 查资料；古法编程也行，直接在 Google 里搜，AI 概览往往也会点到 <code>workflow_dispatch</code>、repository dispatch 这类做法。大意就是：定时器不在 GitHub 队列里干等，而是由外部按点去触发。落地代码在 <a href="https://github.com/kuhung/action-cron-hub">kuhung/action-cron-hub</a>，个人用的小 hub，负责外部定时和集中补触，细节就不展开了。线上各 workflow 原先自带的 <code>schedule</code> 我也下掉了，定时只走外部这一路，免得 GitHub 内外各响一次、同一天跑两遍。</p>
 <h2 id="用-pi-cli-批量改配置">用 Pi CLI 批量改配置</h2>
-<p>落地时我用 Pi 的 CLI 客户端来改仓库。授权充分后，它可以读项目下的文件。我把多个相关仓库收进一个大文件路径下，在根目录让它扫描各子目录里已有的 GitHub workflow 配置，批量改 trigger，省得一个个仓库翻 yaml。这种多任务批量改，和之前统一改 <a href="/posts/GA4-in-practice/">GA4 实践指南：从配置到 AI 工作流</a> 里那套埋点一样，改一处公共抽象、下面一起生效。（再次心痛：上次用 Claude 改到一半，账号被封了。）</p>
+<p>落地时我用 Pi 的 CLI 客户端来改仓库。授权充分后，它可以读项目下的文件。我把多个相关仓库收进一个大文件路径下，在根目录让它扫描各子目录里已有的 GitHub workflow 配置，批量改 trigger，省得一个个仓库翻 yaml。这种多任务批量改，和之前统一改 <a href="/posts/ga4-in-practice/">GA4 实践指南：从配置到 AI 工作流</a> 里那套埋点一样，改一处公共抽象、下面一起生效。（再次心痛：上次用 Claude 改到一半，账号被封了。）</p>
 <p>整体改动不大，前后折腾大约两个半小时。收尾时在 Antigravity 里用 Gemini 3.8 Flash 做了一个简单的触发页，浏览器里可以手工点跑。哪天某个任务没按预期触发、或 run 失败了，不必等下一轮 schedule，线上补一手。这和在公司里补某一天的数据有点像：同一套 workflow，多打一次信号而已，前提是参数里写清「算哪一天的数」，同一天重复跑别写成两份。</p>
 <h2 id="原型阶段的边界">原型阶段的边界</h2>
 <p>目前仍是基本原型：触发路径从「等 GitHub 排队」变成了「我们从外部打信号」。公司里管数据任务，通常会分开看三件事：有没有按时触发、任务有没有跑完、跑完的结果能不能用。我现在主要解决了第一件，后面两件还靠邮件和人工扫一眼。触发之后跑没跑成、要不要重试、失败是上游、数据还是 API 问题，还没有系统化监控，牵涉的外部面太多。失败告警暂时还是邮件。</p>
