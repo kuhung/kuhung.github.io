@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Synthetic Data on 谷粒 kuhung</title>
+    <link>https://kuhung.me/tags/synthetic-data/</link>
+    <description>Recent content in Synthetic Data on 谷粒 kuhung</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Fri, 18 Dec 2026 17:57:07 +0800</lastBuildDate><atom:link href="https://kuhung.me/tags/synthetic-data/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>合成用户研究：原理、实验效度与产品化</title>
+      <link>https://kuhung.me/posts/synthetic-consumer/</link>
+      <pubDate>Fri, 18 Dec 2026 17:57:07 +0800</pubDate>
+      
+      <guid>https://kuhung.me/posts/synthetic-consumer/</guid>
+      <description>在开始写代码前，先测试你的产品。本文主要分享评测原理、评分校准、人群分层设计、公开实测数据，以及合成数据（Synthetic Data）的实验效度边界。我们把 PyMC Labs 与高露洁 2025 年提出的语义相似度评分（SSR）方法做成了线上概念测试工具 有人买吗（synthetic.kuhung.me）。
+大型公司里，通常有专门的用户研究部门，通过问卷和焦点小组收集产品反馈。一般出现在你可以看到的问卷、或者是线下体验邀请里面。这一环对于产品其实非常重要，做得好的团队能从中吸取 insight，提高产品研发和推广的成功率。但对于小团队或新业务立项阶段，没有时间和人才储备，很难补齐这方面的能力。
+那我凭借我的“产品天赋直觉”，以及周边人的反馈呢？之前读《The Mom Test》提过一个现象：拿产品点子问身边人，出于情面，收到的反馈基本偏正面。更稳妥的做法是找潜在付费用户聊，但在冷启动阶段，哪怕按之前创业预型思维里的思路做最小验证，凑齐前 10 位目标受众都需要几周的获客和沟通。
+我过去的算法工作在反方向上：通过用户行为日志反推人群的社会属性，做画像与预测。PyMC Labs 与高露洁在 2025 年发表的合成消费者研究（arXiv:2510.08338），前几天在 X 上又爆了一次。既然画像可以反推，那我们也可以拿设定的画像，来做用户研究的反推。
+为什么不直接让大模型打分 直觉上，你可以用模型，我也可以用模型。把产品介绍发给豆包、DeepSeek、ChatGPT 或 Gemini，让模型充当 LLM-as-a-Judge，给出 1 到 5 分的购买意愿，不就行了吗？高露洁与 PyMC Labs 的论文给出了这种做法未必生效的两个原因：
+中庸偏置：直接要求大模型输出 1 到 5 之间的数字（Direct Likert Rating，简称 DLR）时，打分高度聚集在 3 分附近，极少出现 1 分或 5 分，不同概念之间拉不开差距。 顺从偏差（Sycophancy）：把打磨好的产品文案交给通用对话模型，模型倾向于顺着提问者的预期给温和评价，缺少真实消费者面对具体价格标签时的犹豫和拒绝。 论文提出的解决方案叫 SSR（Semantic Similarity Rating，语义相似度评分），思路是把“观点生成”与“定量打分”拆成两步：
+隔离生成自然语言：给每个虚拟受访者分配具体的年龄、性别、收入层、城市与职业，在互不串扰的独立会话里，用口语回答“按标价愿不愿意买、为什么”，不直接输出数字。 向量语义映射为概率分布：提取回复中直接表态的文本，用向量模型（Embedding）与 6 套预先设计的参考锚点句（每套 5 句，依次对应 1 到 5 分的购买意图梯度）计算余弦相似度 $s_r$，在每套内部减去最小相似度并归一化为五档概率分布： $$p(r) = \frac{s_r - s_{\min}}{\sum_{k=1}^{5} (s_k - s_{\min})}$$</description>
+    </item>
+    
+  </channel>
+</rss>
