@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+  <meta http-equiv="content-type" content="text/html;charset=utf-8">
+  <meta http-equiv="X-UA-Compatible" content="chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-image-preview:large"/>
+  <meta name="author" content="谷粒">
+  <meta name="description" content="复盘 PageGrok 从 1.1.2 到 1.1.3/1.1.4 的改版思路：为什么把 3 次试用改成 10&#43;20 积分与 10 美元年付，如何平衡 AI 推理成本，以及上线后在埋点和支付链路里踩到的坑。">
+  <meta name="keywords" content="LLM,大语言模型,agent,agent开发,hust,华中科技大学,kuhung,谷粒,硅基奇谈,谷粒粒,机器学习,社交网络,数据挖掘,网易游戏,米哈游,游戏设计,广告投放,用户分析,增长黑客,开发者,极客,代码,开源,Developer,Programmer,Coder,Geek,DataScientist">
+  
+  
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-S9K4XS0DZ6"></script>
+<script>
+var doNotTrack = false;
+if (!doNotTrack) {
+	window.dataLayer = window.dataLayer || [];
+	function gtag(){dataLayer.push(arguments);}
+	gtag('js', new Date());
+	gtag('config', 'G-S9K4XS0DZ6', { 'anonymize_ip': false });
+}
+</script>
+
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "yelaywwb9r");
+  </script>
+  <link rel="prev" href="https://kuhung.me/posts/synthetic-consumer/" />
+  
+  <link rel="canonical" href="https://kuhung.me/posts/pagegrok-1-1-3-paywall-and-unlock-review/" />
+  <meta property="og:site_name" content="谷粒 kuhung">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="PageGrok 1.1.3 复盘：从首答断层到付费闭环的取舍与踩坑 | 谷粒 kuhung">
+  <meta property="og:description" content="复盘 PageGrok 从 1.1.2 到 1.1.3/1.1.4 的改版思路：为什么把 3 次试用改成 10&#43;20 积分与 10 美元年付，如何平衡 AI 推理成本，以及上线后在埋点和支付链路里踩到的坑。">
+  <meta property="og:url" content="https://kuhung.me/posts/pagegrok-1-1-3-paywall-and-unlock-review/">
+  <meta property="og:image" content="https://r2-img.kuhung.me/2026/12/8f77ec0fa1358d8c.webp">
+  <meta property="article:published_time" content="2026-12-19T21:16:00&#43;08:00">
+  <meta property="article:modified_time" content="2026-12-19T21:16:00&#43;08:00">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@kuhungio">
+  <meta name="twitter:title" content="PageGrok 1.1.3 复盘：从首答断层到付费闭环的取舍与踩坑 | 谷粒 kuhung">
+  <meta name="twitter:description" content="复盘 PageGrok 从 1.1.2 到 1.1.3/1.1.4 的改版思路：为什么把 3 次试用改成 10&#43;20 积分与 10 美元年付，如何平衡 AI 推理成本，以及上线后在埋点和支付链路里踩到的坑。">
+  <meta name="twitter:image" content="https://r2-img.kuhung.me/2026/12/8f77ec0fa1358d8c.webp">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261029-a">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20261029-a">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=20261029-a">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261029-a">
+  <meta name="msapplication-TileColor" content="#da532c">
+  <meta name="theme-color" content="#ffffff">
+  <title>PageGrok 1.1.3 复盘：从首答断层到付费闭环的取舍与踩坑 | 谷粒 kuhung</title>
+  <meta name="title" content="PageGrok 1.1.3 复盘：从首答断层到付费闭环的取舍与踩坑 | 谷粒 kuhung">
+    
+  
+  <link rel="stylesheet" href="/font/iconfont.css">
+  <link rel="stylesheet" href="/css/main.min.3d1203d794d803e6ea942db37a5bd792a3dfe3f594062234c5460c5e472575d5.css">
+
+
+  
+  
+  <link rel="alternate" href="/posts/index.xml" type="application/rss+xml" title="谷粒 kuhung">
+  <link rel="feed" href="/posts/index.xml" type="application/rss+xml" title="谷粒 kuhung">
+  
+  
+
+<script type="application/ld+json">{"@context":"https://schema.org","@id":"https://kuhung.me/posts/pagegrok-1-1-3-paywall-and-unlock-review/","@type":"BlogPosting","articleSection":"posts","author":{"@type":"Person","name":"谷粒","sameAs":["https://x.com/kuhungio","https://github.com/kuhung","https://www.zhihu.com/people/kuhungio","https://www.xiaohongshu.com/user/profile/5c963e85000000001000a0a4","https://space.bilibili.com/48471230"],"url":"https://kuhung.me/"},"dateModified":"2026-12-19T21:16:00+08:00","datePublished":"2026-12-19T21:16:00+08:00","description":"复盘 PageGrok 从 1.1.2 到 1.1.3/1.1.4 的改版思路：为什么把 3 次试用改成 10+20 积分与 10 美元年付，如何平衡 AI 推理成本，以及上线后在埋点和支付链路里踩到的坑。","headline":"PageGrok 1.1.3 复盘：从首答断层到付费闭环的取舍与踩坑","inLanguage":"zh-CN","isPartOf":{"@id":"https://kuhung.me/","@type":"WebSite","name":"谷粒 kuhung"},"keywords":"PageGrok, Chrome插件, AI, 复盘, 商业化","mainEntityOfPage":{"@id":"https://kuhung.me/posts/pagegrok-1-1-3-paywall-and-unlock-review/","@type":"WebPage"},"name":"PageGrok 1.1.3 复盘：从首答断层到付费闭环的取舍与踩坑","publisher":{"@type":"Person","name":"谷粒","sameAs":["https://x.com/kuhungio","https://github.com/kuhung","https://www.zhihu.com/people/kuhungio","https://www.xiaohongshu.com/user/profile/5c963e85000000001000a0a4","https://space.bilibili.com/48471230"],"url":"https://kuhung.me/"},"url":"https://kuhung.me/posts/pagegrok-1-1-3-paywall-and-unlock-review/","wordCount":254}</script>
+</head>
+
+  
+
+
+  <body class="">
+    <div class="wrapper">
+        <nav class="navbar">
+    <div class="container">
+        <div class="navbar-header header-logo">
+        	<a href="https://kuhung.me/">谷粒 kuhung</a>
+        </div>
+        <div class="menu navbar-right">
+                
+                
+                <a class="menu-item" href="/projects/" title="">产品</a>
+                
+                <a class="menu-item" href="/posts/" title="">文章</a>
+                
+                <a class="menu-item" href="/about/" title="">关于</a>
+                
+        </div>
+    </div>
+</nav>
+<nav class="navbar-mobile" id="nav-mobile" style="display: none">
+     <div class="container">
+        <div class="navbar-header">
+            <div><a href="https://kuhung.me/">谷粒 kuhung</a></div>
+            <div class="menu-toggle">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+     
+          <div class="menu" id="mobile-menu">
+                
+                
+                <a class="menu-item" href="/projects/" title="">产品</a>
+                
+                <a class="menu-item" href="/posts/" title="">文章</a>
+                
+                <a class="menu-item" href="/about/" title="">关于</a>
+                
+        </div>
+    </div>
+</nav>
+
+    	 <main class="main">
+          <div class="container">
+      		
+<article class="post-warp" itemscope itemtype="http://schema.org/Article">
+    <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">PageGrok 1.1.3 复盘：从首答断层到付费闭环的取舍与踩坑</h1>
+        <div class="post-meta">
+                Written by <a itemprop="name" href="https://kuhung.me/" rel="author">谷粒</a> with ♥
+                <span class="post-time">
+                on <time datetime=2026-12-19 itemprop="datePublished">December 19, 2026</time>
+                </span>
+                in
+                <i class="iconfont icon-folder"></i>
+                <span class="post-category">
+                        <a href="https://kuhung.me/categories/%E7%BB%8F%E9%AA%8C%E5%88%86%E4%BA%AB/"> 经验分享 </a>
+                        
+                </span>
+
+                |
+        </div>
+    </header>
+
+        <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title"></h2>
+  
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#112-之后有了一批活跃用户为什么还没转化">1.1.2 之后：有了一批活跃用户，为什么还没转化</a></li>
+    <li><a href="#改版设计里的几个门道">改版设计里的几个门道</a>
+      <ul>
+        <li><a href="#1-留出两条并行路不强迫单线漏斗">1. 留出两条并行路，不强迫单线漏斗</a></li>
+        <li><a href="#2-邮箱解锁要考虑跨浏览器打开">2. 邮箱解锁要考虑跨浏览器打开</a></li>
+        <li><a href="#3-定价前先算清推理成本账">3. 定价前先算清推理成本账</a></li>
+      </ul>
+    </li>
+    <li><a href="#上线-6-天后预期兑现了一半">上线 6 天后：预期兑现了一半</a></li>
+    <li><a href="#实测踩出来的四个坑">实测踩出来的四个坑</a></li>
+    <li><a href="#下一步怎么看">下一步怎么看</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+
+<script type="text/javascript">
+  window.onload = function () {
+    var fix = $('.post-toc');
+    var end = $('.post-comment');
+    var fixTop = fix.offset().top, fixHeight = fix.height();
+    var endTop, miss;
+    var offsetTop = fix[0].offsetTop;
+
+    $(window).scroll(function () {
+      var docTop = Math.max(document.body.scrollTop, document.documentElement.scrollTop);
+
+      if (end.length > 0) {
+        endTop = end.offset().top;
+        miss = endTop - docTop - fixHeight;
+      }
+
+      if (fixTop < docTop) {
+        fix.css({ 'position': 'fixed' });
+        if ((end.length > 0) && (endTop < (docTop + fixHeight))) {
+          fix.css({ top: miss });
+        } else {
+          fix.css({ top: 0 });
+        }
+      } else {
+        fix.css({ 'position': 'absolute' });
+        fix.css({ top: offsetTop });
+      }
+    })
+  }
+</script>
+
+    <div class="post-content">
+        
+
+        
+            
+        
+
+        
+        
+
+          
+          
+          
+
+          
+          
+          
+
+          <blockquote>
+<p>1.1.2 算是一个里程碑：新装用户打开就能用，面板积累了将近两百个活跃用户，老用户留存也跑到了 41%。但一个问题随之摆在眼前：用得这么顺手，为什么付费转化还是 0？</p>
+</blockquote>
+<h2 id="112-之后有了一批活跃用户为什么还没转化">1.1.2 之后：有了一批活跃用户，为什么还没转化</h2>
+<p>做完 1.1.2 之后，PageGrok 的基础体验其实已经站住了。新用户不用一上来就折腾本地 Ollama 或外部 API Key，打开侧边栏直接用内置 AI。到 11 月 23 日拉取近 28 天的数据时，扩展面板已经积累了 189 个月活跃用户（每周稳定有四五十人打开使用），自带模型的老用户 7 日复答达到 41%，贡献了八成的回答量。</p>
+<p>产品跑顺了，人也留住了一批，接下来自然要想商业化：为什么有这么一批活跃用户，却一直没有产生真实付费？</p>
+<p>顺着这个问题往下查，我们把原因落在了两块：</p>
+<ul>
+<li><strong>前端引导和第一印象还有摩擦</strong>：近七成新用户在拿到第一次回答之前就离开了，24 小时首答率只有 30.9%。打开侧边栏后还要自己点一次触发，界面上的分隔线和模板化卡片也偏碎；同时官网落地页和文章页里，Chrome 与 Edge 的安装入口也不够统一。</li>
+<li><strong>试用上限和付费路径没有接住</strong>：拿到内置 AI 回答的新用户里，超过四成用完 3 次免费试用就直接停住了，没有继续往下走，内置 AI 的 7 日复答一直停在 0/30。</li>
+</ul>
+<p>想清楚这两点，1.1.3 和同期改版的方向就很明确了：一边把插件界面和官网落地页重新梳理一遍，一边把商业化验证的最小闭环搭起来。</p>
+<p>在插件端，我们按 Clean v3 重做了侧边栏视觉：去掉系统页里的横向分隔线，改用柔和底色区块，收紧顶栏和输入区，并把打开侧边栏后的第一步改成自动总结。官网也同步在 12 月 8 日完成了改版，精简页面结构，对齐了 Chrome 与 Edge 双商店入口。</p>
+<p><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-sizes="auto" data-src="https://r2-img.kuhung.me/2026/12/8f77ec0fa1358d8c.webp" alt="PageGrok 1.1.2 侧边栏界面" class="lazyload"><figcaption class="image-caption">PageGrok 1.1.2 侧边栏界面</figcaption></figure></p>
+<p><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-sizes="auto" data-src="https://cdn.magicpatterns.com/previews/os-live/dPJDGuiisSgDwVa91RcQBd/sKFi8h9ceWdMhpwLwNBQac/32612d65-785c-4d2e-aa4f-c0d2873d6fa0.png" alt="PageGrok 1.1.3 Clean v3 侧边栏界面" class="lazyload"><figcaption class="image-caption">PageGrok 1.1.3 Clean v3 侧边栏界面</figcaption></figure></p>
+<h2 id="改版设计里的几个门道">改版设计里的几个门道</h2>
+<p>这次改版把交互收成了四步：打开侧边栏自动总结、对话默认自动保存、匿名 10 积分加邮箱再领 20 积分、上线 US$10 年付通行证（保留 US$5 月付作价格锚点）。实际设计时，有三个细节对做类似 AI 插件比较有参考价值：</p>
+<h3 id="1-留出两条并行路不强迫单线漏斗">1. 留出两条并行路，不强迫单线漏斗</h3>
+<p>很多付费流程喜欢画死一条单线：试用完 -&gt; 填邮箱 -&gt; 再付费。1.1.3 把邮箱解锁和直接付费做成了两条并行路。匿名 10 积分用完后，轻度用户可以填邮箱多领 20 积分继续用；愿意直接买单的人，在侧边栏随时能点进 Stripe 结账，不需要先走一遍邮箱验证。</p>
+<h3 id="2-邮箱解锁要考虑跨浏览器打开">2. 邮箱解锁要考虑跨浏览器打开</h3>
+<p>浏览器插件的邮箱验证有个常见断点：用户在电脑扩展里填了邮箱，却习惯在手机上点开验证邮件。为此我们在官网单独做了 <code>/unlock</code> 落地页，只要点开链接，后端就把 20 积分直接加回提交申请时对应的那一次扩展安装上，不要求点链接的这台设备装着扩展。</p>
+<h3 id="3-定价前先算清推理成本账">3. 定价前先算清推理成本账</h3>
+<p>和传统 SaaS 不同，AI 插件每次请求都在烧边际推理成本。按行业经验，泛用型 AI 侧边栏插件的免费转付费率通常在 <strong>1% 至 3%</strong> ，像 Sider、Monica 这种做全能聚合的头部插件，靠每日严格配额墙把高频用户推向 US$8.3/月 以上的订阅，逻辑是「用一份月费替代多个官方订阅」。</p>
+<p>PageGrok 走的是轻量单页总结路线，定价压到了 US$10 一年（1,500 积分）。12 月 8 日我们拿 TrakToken 的公开价格核过一次账：线上默认用的轻量模型 <code>Gemini 2.5 Flash-Lite</code> 响应快，一个免费用户用满 30 次额度成本只有两美分出头，US$10 年付即使 1,500 积分全用完，模型成本也才约 $1.16，毛利空间很稳；但如果盲目换成单价贵 16 倍的高阶模型（比如 <code>Gemini 4 Hydrogen</code>），1,500 积分满额平均成本会超过 US$18，卖一单亏一单。低客单价产品必须先靠轻量高速模型把毛利和响应速度锁住。</p>
+<h2 id="上线-6-天后预期兑现了一半">上线 6 天后：预期兑现了一半</h2>
+<p>11 月 30 日到 12 月 2 日代码陆续合入，我拉了 12 月 2 日到 7 日前 6 天的 1.1.3 线上数据来对照改版预期：</p>
+<table>
+<thead>
+<tr>
+<th>观察阶段</th>
+<th>关键指标</th>
+<th style="text-align:right">改版前基线（1.1.2）</th>
+<th style="text-align:right">上线 6 天表现（1.1.3）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>前段首答</td>
+<td>开启试用后拿到首次回答</td>
+<td style="text-align:right">30.9%</td>
+<td style="text-align:right">22/23（95.65%）</td>
+</tr>
+<tr>
+<td>主动互动</td>
+<td>试用用户主动打字提问</td>
+<td style="text-align:right">含在首答内未单拆</td>
+<td style="text-align:right">14/23（60.87%）</td>
+</tr>
+<tr>
+<td>末端转化</td>
+<td>耗尽额度 / 请求邮箱 / 进结账</td>
+<td style="text-align:right">0 收入</td>
+<td style="text-align:right">2 人耗尽 / 1 人申请邮箱 / 1 人建单</td>
+</tr>
+</tbody>
+</table>
+<p>前段预期基本跑通了。「打开即总结」确实把新用户的首答拉到了 22/23，就算剔除打开面板自动触发的总结，主动打字继续追问的比例也有 14/23（60.87%）。</p>
+<p>但商业末端还远没到验证的时候。6 天里只有 2 个人用完前 10 次额度，1 个人点进了结账页，目前还没有可核验的收入数字。换个角度算其实也很正常：按 <strong>1% 至 3%</strong> 的插件转化基准，以我们现在不到两百的月活（周活四五十人）底盘，一周本来也就对应不到两单。样本这么薄的时候，千万不要因为几天没出单就急着改价格。</p>
+<h2 id="实测踩出来的四个坑">实测踩出来的四个坑</h2>
+<p>这 6 天最有价值的收获，其实是数据把埋点和支付链路里的几个隐藏问题全照出来了：</p>
+<ol>
+<li>
+<p><strong>把自动总结混进互动率，会严重高估产品表现</strong>
+打开侧边栏就自动总结，如果不做区分，后台报表里的回答完成率会好看得失真。我们在遥测白名单里把自动总结单独拆了出来，和用户主动提交的问题分开记账，才看清「95.65% 拿到总结」和「60.87% 愿意继续问」之间的真实距离。</p>
+</li>
+<li>
+<p><strong>一个人连续点三次购买，报表里看着像三个买家</strong>
+这 6 天 GA4 里记录了 3 次创建结账单的事件，拆开一看全来自同一个人。之前后端作废旧订单失败时依然会放行开新单，不仅导致数据失真，同一用户手里还可能挂着多张未付款订单。我们在 W50 加上了数据库行锁和前置状态核查：建单前先直查 Stripe，已付款直接恢复，状态不明绝不开新单；如果当前安装已经验证过邮箱，结账页直接预填该邮箱，减少重复输入。</p>
+</li>
+<li>
+<p><strong>「前端请求成功」和「用户真正到账」是两回事</strong>
+排查期间发现两个断层：一是此前邮件发送失败时前端仍会上报「请求解锁成功」，用户其实根本没收到信；二是客户端只在扩展重开刷新状态时才补发「解锁完成」事件，如果用户在网页端领完积分没再点开扩展，GA4 里就会显示成零转化。后来我们把发信失败改成明确报错且不发积分，也补上了只读的邮件状态核查接口（查线上 15 条发信记录，14 条正常送达，1 条因收件人格式被拒收）。</p>
+</li>
+<li>
+<p><strong>并行启动与历史串台（1.1.4 顺手收口）</strong>
+自己高频使用和收到的反馈还暴露出一个体验问题：点开侧边栏会先卡在「尚未解析当前网页」几秒钟，原因是拉取模型列表和刷新账户阻塞了首帧渲染；更麻烦的是，自动总结跑到一半时如果点开历史记录，旧的流式请求会把当前网页的正文写进旧历史会话里。12 月 9 日完成的 1.1.4 版本把启动改成了并行异步、首帧先出骨架屏，并在切换历史时直接中止后台旧请求，顺带补齐了返回原网页链接、5 套双模式配色和中文输入法友好的历史检索。</p>
+</li>
+</ol>
+<h2 id="下一步怎么看">下一步怎么看</h2>
+<p>1.1.3 到 1.1.4 这轮改造，把产品体验、试用承接和支付容错的架子搭稳了。接下来不做任何拍脑袋调价，先核清生产账本里那 1 例邮箱请求和 1 例结账用户的真实状态；等 1.1.4 上线商店后，至少稳定观察 7 天、攒够 20 个耗尽额度或进入结账的用户样本，再决定是继续优化内置 AI 转化，还是启动 Plan B，转向围绕自带模型老用户做导出、跨页整理等效率功能的买断制收费。</p>
+<hr>
+<p><a href="/about/">关于作者</a></p>
+
+    </div>
+
+    <div class="post-copyright">
+            
+            <p class="copyright-item">
+                <span>Author:</span>
+                <span>谷粒 </span>
+                </p>
+            
+
+            
+            <p class="copyright-item">
+                    <span>Link:</span>
+                    <a href=https://kuhung.me/posts/pagegrok-1-1-3-paywall-and-unlock-review/>
+                        <script>
+                            document.write(decodeURI(location.origin + location.pathname))
+                        </script>
+                    </a>
+            </p>
+            
+            
+            <p class="copyright-item lincese">
+                本文采用<a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank">知识共享署名-非商业性使用 4.0 国际许可协议</a>进行许可
+            </p>
+            
+    </div>
+
+
+    <div class="post-tags">
+        
+            <section>
+            <i class="iconfont icon-tag"></i>Tag(s):
+            
+            <span class="tag"><a href="https://kuhung.me/tags/pagegrok/">
+                    #PageGrok</a></span>
+            
+            <span class="tag"><a href="https://kuhung.me/tags/chrome%E6%8F%92%E4%BB%B6/">
+                    #Chrome插件</a></span>
+            
+            <span class="tag"><a href="https://kuhung.me/tags/ai/">
+                    #AI</a></span>
+            
+            <span class="tag"><a href="https://kuhung.me/tags/%E5%A4%8D%E7%9B%98/">
+                    #复盘</a></span>
+            
+            <span class="tag"><a href="https://kuhung.me/tags/%E5%95%86%E4%B8%9A%E5%8C%96/">
+                    #商业化</a></span>
+            
+            </section>
+        
+        <section>
+                <a href="javascript:window.history.back();">back</a></span> ·
+                <span><a href="https://kuhung.me/">home</a></span>
+        </section>
+    </div>
+
+    <div class="post-nav">
+        
+        <a href="https://kuhung.me/posts/synthetic-consumer/" class="prev" rel="prev" title="合成用户研究：原理、实验效度与产品化"><i class="iconfont icon-left"></i>&nbsp;合成用户研究：原理、实验效度与产品化</a>
+        
+        
+    </div>
+</article>
+          
+<div class="post-comment"><div onclick="showDisqus();" id="disqus_title" class="disqus_title">显示 Disqus 评论</div><div id="disqus_thread"></div>
+    <script type="text/javascript">
+    function showDisqus() {
+      
+
+      
+      
+      
+      
+
+      var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = false;
+      var disqus_shortname = 'kuhungio';
+      dsq.src = 'https://' + disqus_shortname + '.disqus.com/embed.js';
+      (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+
+      window.location.hash = "#disqus_thread";
+    }
+    </script>
+    <noscript>Please enable JavaScript to view the <a href="http://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript></div>
+
+          </div>
+		   </main>
+      <footer class="footer site-footer">
+    <style>
+        .site-footer {
+            height: auto;
+            text-align: left;
+            padding-top: 0;
+        }
+        .footer-inner {
+            border-top: 1px solid #eee;
+            margin: 40px auto 0;
+            padding: 32px 32px 28px;
+            max-width: 800px;
+            box-sizing: border-box;
+        }
+        .footer-cols {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            gap: 24px;
+        }
+        .footer-col { display: flex; flex-direction: column; align-items: flex-start; }
+        .footer-col .footer-col-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #161209;
+            margin-bottom: 6px;
+        }
+        .footer-col a,
+        .footer-col .footer-plain { font-size: 13px; color: #4a4b50; line-height: 2.1; }
+        .footer-col .footer-plain { color: #87878d; }
+        .site-footer .copyright {
+            font-size: 12px;
+            color: #a9a9b3;
+            margin-top: 28px;
+            text-align: left;
+        }
+        @media (max-width: 767px) {
+            .footer-inner { padding: 28px 20px 24px; }
+            .footer-cols { flex-direction: column; gap: 20px; }
+        }
+    </style>
+    <div class="footer-inner">
+        <div class="footer-cols">
+            <div class="footer-col">
+                <div class="footer-col-title">产品</div>
+                <a href="/projects/#ai-%e5%b7%a5%e5%85%b7">AI 工具</a><a href="/projects/#%e9%87%8f%e5%8c%96%e4%b8%8e%e9%87%91%e8%9e%8d">量化与金融</a><a href="/projects/#%e9%93%be%e4%b8%8a%e6%95%b0%e6%8d%ae">链上数据</a><a href="/projects/#%e7%9f%a5%e8%af%86%e5%9b%be%e8%b0%b1%e4%b8%8e%e5%8f%af%e8%a7%86%e5%8c%96">知识图谱与可视化</a><a href="/projects/#%e5%aa%92%e4%bd%93%e4%b8%8e%e5%88%9b%e4%bd%9c">媒体与创作</a><a href="/projects/#%e5%ad%a6%e4%b9%a0%e4%b8%8e%e8%b6%a3%e5%91%b3%e5%b7%a5%e5%85%b7">学习与趣味工具</a>
+            </div>
+            <div class="footer-col">
+                <div class="footer-col-title">文章</div>
+                
+                <a href="/guide/">精选</a><a href="/posts/">全部文章</a><a href="/archives/">按年归档</a><a href="/posts/index.xml">RSS 订阅</a>
+            </div>
+            <div class="footer-col">
+                <div class="footer-col-title">联系</div>
+                <span class="footer-plain">hi#kuhung.me</span>
+                <span class="footer-plain"><a href="https://x.com/kuhungio" target="_blank" rel="me noopener">X</a> / <a href="https://github.com/kuhung" target="_blank" rel="me noopener">GitHub</a></span>
+                <span class="footer-plain"><a href="https://www.zhihu.com/people/kuhungio" target="_blank" rel="me noopener">知乎</a> / <a href="https://www.xiaohongshu.com/user/profile/5c963e85000000001000a0a4" target="_blank" rel="me noopener">小红书</a></span>
+                <a href="/images/post/wechat.JPG" target="_blank" rel="noopener">微信公众号</a>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy;
+            <span itemprop="copyrightYear">2016 &ndash; 2026</span>
+            <span class="author" itemprop="copyrightHolder"><a href="https://kuhung.me/">谷粒</a></span>
+            
+            &middot; Powered by <a href="https://gohugo.io/" target="_blank" rel="external nofollow">Hugo</a> &amp; <a href="https://github.com/liuzc/leaveit" target="_blank" rel="external nofollow">LeaveIt</a>
+        </div>
+    </div>
+    <script>
+      if (window.localStorage) {
+        window.localStorage.removeItem('theme');
+      }
+      document.body.classList.remove('dark-theme');
+      document.documentElement.classList.remove('dark-theme');
+    </script>
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+     <link href="//cdn.bootcdn.net/ajax/libs/lightgallery/1.10.0/css/lightgallery.min.css" rel="stylesheet">  
+      
+     <script src="/js/vendor_gallery.min.js" async="" ></script>
+    
+  
+
+
+
+
+     </div>
+  </body>
+</html>

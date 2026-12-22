@@ -6,7 +6,52 @@
     <description>Recent content in Tags on 谷粒 kuhung</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 18 Dec 2026 17:57:07 +0800</lastBuildDate><atom:link href="https://kuhung.me/tags/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sat, 19 Dec 2026 21:16:00 +0800</lastBuildDate><atom:link href="https://kuhung.me/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI</title>
+      <link>https://kuhung.me/tags/ai/</link>
+      <pubDate>Sat, 19 Dec 2026 21:16:00 +0800</pubDate>
+      
+      <guid>https://kuhung.me/tags/ai/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>Chrome插件</title>
+      <link>https://kuhung.me/tags/chrome%E6%8F%92%E4%BB%B6/</link>
+      <pubDate>Sat, 19 Dec 2026 21:16:00 +0800</pubDate>
+      
+      <guid>https://kuhung.me/tags/chrome%E6%8F%92%E4%BB%B6/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>PageGrok</title>
+      <link>https://kuhung.me/tags/pagegrok/</link>
+      <pubDate>Sat, 19 Dec 2026 21:16:00 +0800</pubDate>
+      
+      <guid>https://kuhung.me/tags/pagegrok/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>商业化</title>
+      <link>https://kuhung.me/tags/%E5%95%86%E4%B8%9A%E5%8C%96/</link>
+      <pubDate>Sat, 19 Dec 2026 21:16:00 +0800</pubDate>
+      
+      <guid>https://kuhung.me/tags/%E5%95%86%E4%B8%9A%E5%8C%96/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>复盘</title>
+      <link>https://kuhung.me/tags/%E5%A4%8D%E7%9B%98/</link>
+      <pubDate>Sat, 19 Dec 2026 21:16:00 +0800</pubDate>
+      
+      <guid>https://kuhung.me/tags/%E5%A4%8D%E7%9B%98/</guid>
+      <description></description>
+    </item>
+    
     <item>
       <title>LLM Evals</title>
       <link>https://kuhung.me/tags/llm-evals/</link>
@@ -44,38 +89,11 @@
     </item>
     
     <item>
-      <title>AI</title>
-      <link>https://kuhung.me/tags/ai/</link>
-      <pubDate>Tue, 08 Dec 2026 18:00:16 +0800</pubDate>
-      
-      <guid>https://kuhung.me/tags/ai/</guid>
-      <description></description>
-    </item>
-    
-    <item>
       <title>Baku</title>
       <link>https://kuhung.me/tags/baku/</link>
       <pubDate>Tue, 08 Dec 2026 18:00:16 +0800</pubDate>
       
       <guid>https://kuhung.me/tags/baku/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>Chrome插件</title>
-      <link>https://kuhung.me/tags/chrome%E6%8F%92%E4%BB%B6/</link>
-      <pubDate>Tue, 08 Dec 2026 18:00:16 +0800</pubDate>
-      
-      <guid>https://kuhung.me/tags/chrome%E6%8F%92%E4%BB%B6/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>复盘</title>
-      <link>https://kuhung.me/tags/%E5%A4%8D%E7%9B%98/</link>
-      <pubDate>Tue, 08 Dec 2026 18:00:16 +0800</pubDate>
-      
-      <guid>https://kuhung.me/tags/%E5%A4%8D%E7%9B%98/</guid>
       <description></description>
     </item>
     
@@ -1628,15 +1646,6 @@
     </item>
     
     <item>
-      <title>PageGrok</title>
-      <link>https://kuhung.me/tags/pagegrok/</link>
-      <pubDate>Wed, 16 Sep 2026 23:47:12 +0800</pubDate>
-      
-      <guid>https://kuhung.me/tags/pagegrok/</guid>
-      <description></description>
-    </item>
-    
-    <item>
       <title>本地模型</title>
       <link>https://kuhung.me/tags/%E6%9C%AC%E5%9C%B0%E6%A8%A1%E5%9E%8B/</link>
       <pubDate>Wed, 16 Sep 2026 23:47:12 +0800</pubDate>
@@ -1984,15 +1993,6 @@
       <pubDate>Wed, 06 May 2026 00:51:42 +0800</pubDate>
       
       <guid>https://kuhung.me/tags/noainog/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>商业化</title>
-      <link>https://kuhung.me/tags/%E5%95%86%E4%B8%9A%E5%8C%96/</link>
-      <pubDate>Wed, 06 May 2026 00:51:42 +0800</pubDate>
-      
-      <guid>https://kuhung.me/tags/%E5%95%86%E4%B8%9A%E5%8C%96/</guid>
       <description></description>
     </item>
     

@@ -36,14 +36,14 @@ if (!doNotTrack) {
   <meta property="og:title" content="一个 AI Slop 过滤器的复盘回顾：Baku for X AI slop | 谷粒 kuhung">
   <meta property="og:description" content="X 水帖过滤扩展静貘（Baku）上线三周的复盘：累计判别近两万条推文、沉淀 201 个共享黑名单账号，记录蓝 V 水帖特征、误伤边界与准确率调优。">
   <meta property="og:url" content="https://kuhung.me/posts/a-review-for-ai-slop-baku/">
-  <meta property="og:image" content="https://r2-img.kuhung.me/2026/12/f9288cddf9aecd7f.webp">
+  <meta property="og:image" content="https://kuhung.me/images/baku/baku-architecture.png">
   <meta property="article:published_time" content="2026-12-08T18:00:16&#43;08:00">
   <meta property="article:modified_time" content="2026-12-08T18:00:16&#43;08:00">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@kuhungio">
   <meta name="twitter:title" content="一个 AI Slop 过滤器的复盘回顾：Baku for X AI slop | 谷粒 kuhung">
   <meta name="twitter:description" content="X 水帖过滤扩展静貘（Baku）上线三周的复盘：累计判别近两万条推文、沉淀 201 个共享黑名单账号，记录蓝 V 水帖特征、误伤边界与准确率调优。">
-  <meta name="twitter:image" content="https://r2-img.kuhung.me/2026/12/f9288cddf9aecd7f.webp">
+  <meta name="twitter:image" content="https://kuhung.me/images/baku/baku-architecture.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261029-a">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20261029-a">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=20261029-a">
@@ -65,7 +65,7 @@ if (!doNotTrack) {
   
   
 
-<script type="application/ld+json">{"@context":"https://schema.org","@id":"https://kuhung.me/posts/a-review-for-ai-slop-baku/","@type":"BlogPosting","articleSection":"posts","author":{"@type":"Person","name":"谷粒","sameAs":["https://x.com/kuhungio","https://github.com/kuhung","https://www.zhihu.com/people/kuhungio","https://www.xiaohongshu.com/user/profile/5c963e85000000001000a0a4","https://space.bilibili.com/48471230"],"url":"https://kuhung.me/"},"dateModified":"2026-12-08T18:00:16+08:00","datePublished":"2026-12-08T18:00:16+08:00","description":"X 水帖过滤扩展静貘（Baku）上线三周的复盘：累计判别近两万条推文、沉淀 201 个共享黑名单账号，记录蓝 V 水帖特征、误伤边界与准确率调优。","headline":"一个 AI Slop 过滤器的复盘回顾：Baku for X AI slop","inLanguage":"zh-CN","isPartOf":{"@id":"https://kuhung.me/","@type":"WebSite","name":"谷粒 kuhung"},"keywords":"Baku, Chrome插件, AI, 复盘","mainEntityOfPage":{"@id":"https://kuhung.me/posts/a-review-for-ai-slop-baku/","@type":"WebPage"},"name":"一个 AI Slop 过滤器的复盘回顾：Baku for X AI slop","publisher":{"@type":"Person","name":"谷粒","sameAs":["https://x.com/kuhungio","https://github.com/kuhung","https://www.zhihu.com/people/kuhungio","https://www.xiaohongshu.com/user/profile/5c963e85000000001000a0a4","https://space.bilibili.com/48471230"],"url":"https://kuhung.me/"},"url":"https://kuhung.me/posts/a-review-for-ai-slop-baku/","wordCount":173}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@id":"https://kuhung.me/posts/a-review-for-ai-slop-baku/","@type":"BlogPosting","articleSection":"posts","author":{"@type":"Person","name":"谷粒","sameAs":["https://x.com/kuhungio","https://github.com/kuhung","https://www.zhihu.com/people/kuhungio","https://www.xiaohongshu.com/user/profile/5c963e85000000001000a0a4","https://space.bilibili.com/48471230"],"url":"https://kuhung.me/"},"dateModified":"2026-12-08T18:00:16+08:00","datePublished":"2026-12-08T18:00:16+08:00","description":"X 水帖过滤扩展静貘（Baku）上线三周的复盘：累计判别近两万条推文、沉淀 201 个共享黑名单账号，记录蓝 V 水帖特征、误伤边界与准确率调优。","headline":"一个 AI Slop 过滤器的复盘回顾：Baku for X AI slop","inLanguage":"zh-CN","isPartOf":{"@id":"https://kuhung.me/","@type":"WebSite","name":"谷粒 kuhung"},"keywords":"Baku, Chrome插件, AI, 复盘","mainEntityOfPage":{"@id":"https://kuhung.me/posts/a-review-for-ai-slop-baku/","@type":"WebPage"},"name":"一个 AI Slop 过滤器的复盘回顾：Baku for X AI slop","publisher":{"@type":"Person","name":"谷粒","sameAs":["https://x.com/kuhungio","https://github.com/kuhung","https://www.zhihu.com/people/kuhungio","https://www.xiaohongshu.com/user/profile/5c963e85000000001000a0a4","https://space.bilibili.com/48471230"],"url":"https://kuhung.me/"},"url":"https://kuhung.me/posts/a-review-for-ai-slop-baku/","wordCount":184}</script>
 </head>
 
   
@@ -215,6 +215,8 @@ if (!doNotTrack) {
 <p>这类回复基本上没有任何信息增益。没有人想回复一条 AI 的内容。有时候想直接屏蔽这个账号，你也拿不准这东西到底是一次性的还是怎么样的。你说直接拉黑，又手动划不过来。就为了一条 AI 内容去点开看主页，然后回来拉黑，不是一个很轻松的事情，需要动脑子。</p>
 <p>这个事情完全可以交给 AI，用 AI 对轰 AI。这就是这个产品的出发点。直接给决策模型输入原帖和评论区，让模型来判断评论是不是属于 AI 回复。</p>
 <p>这个产品的设计思路是单纯屏蔽，不改变账号本身的原有关系。我们屏蔽内容还是屏蔽账号，都和账号本身没有关系。它更快，也不需要我们人工去做判断。</p>
+<p>具体的技术链路分四层：插件端先做本地 O(1) 名单快车道，没命中的评论再经过 Cloudflare D1 的单条与账号两级缓存，最后把同贴去重后的主帖上下文送给 Google Gemini Decisions（<code>gemini-decision-1</code>，纯单步决策打分，没有走 Embedding 检索），同时靠引用归因（区分正文水帖与单纯引用水帖）和用户放行反馈来兜底。</p>
+<p><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-sizes="auto" data-src="/images/baku/baku-architecture.png" alt="静貘 Baku 四层过滤与反馈飞轮架构" class="lazyload"><figcaption class="image-caption">静貘 Baku 四层过滤与反馈飞轮架构</figcaption></figure></p>
 <p>这个产品从 3 周前上线以来，我们有一些数据收获。</p>
 <h2 id="数据回收">数据回收</h2>
 <p>过去三周，我就<a href="/posts/how-i-code-with-gemini4/">发了篇文章</a>，介绍了一下这件事情，发了一些信息流，<a href="https://baku.kuhung.me/">官网</a>在搜索引擎有少许曝光。截至 2026 年 12 月 8 日，线上商店与数据库的记录如下：</p>
