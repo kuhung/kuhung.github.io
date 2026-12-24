@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow, max-image-preview:large"/>
   <meta name="author" content="谷粒">
-  <meta name="description" content="复盘 PageGrok 从 1.1.2 到 1.1.3/1.1.4 的改版思路：为什么把 3 次试用改成 10&#43;20 积分与 10 美元年付，如何平衡 AI 推理成本，以及上线后在埋点和支付链路里踩到的坑。">
+  <meta name="description" content="回顾 PageGrok 从 1.1.2 到 1.1.4 的改版思路：试用设计、定价优化">
   <meta name="keywords" content="LLM,大语言模型,agent,agent开发,hust,华中科技大学,kuhung,谷粒,硅基奇谈,谷粒粒,机器学习,社交网络,数据挖掘,网易游戏,米哈游,游戏设计,广告投放,用户分析,增长黑客,开发者,极客,代码,开源,Developer,Programmer,Coder,Geek,DataScientist">
   
   
@@ -33,25 +33,25 @@ if (!doNotTrack) {
   <link rel="canonical" href="https://kuhung.me/posts/pagegrok-1-1-3-paywall-and-unlock-review/" />
   <meta property="og:site_name" content="谷粒 kuhung">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="PageGrok 1.1.3 复盘：从首答断层到付费闭环的取舍与踩坑 | 谷粒 kuhung">
-  <meta property="og:description" content="复盘 PageGrok 从 1.1.2 到 1.1.3/1.1.4 的改版思路：为什么把 3 次试用改成 10&#43;20 积分与 10 美元年付，如何平衡 AI 推理成本，以及上线后在埋点和支付链路里踩到的坑。">
+  <meta property="og:title" content="AI 产品 PageGrok 插件近期迭代：用户数据分析与优化 | 谷粒 kuhung">
+  <meta property="og:description" content="回顾 PageGrok 从 1.1.2 到 1.1.4 的改版思路：试用设计、定价优化">
   <meta property="og:url" content="https://kuhung.me/posts/pagegrok-1-1-3-paywall-and-unlock-review/">
-  <meta property="og:image" content="https://r2-img.kuhung.me/2026/12/8f77ec0fa1358d8c.webp">
+  <meta property="og:image" content="https://r2-img.kuhung.me/2026/12/79071896c63152b0.webp">
   <meta property="article:published_time" content="2026-12-19T21:16:00&#43;08:00">
   <meta property="article:modified_time" content="2026-12-19T21:16:00&#43;08:00">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@kuhungio">
-  <meta name="twitter:title" content="PageGrok 1.1.3 复盘：从首答断层到付费闭环的取舍与踩坑 | 谷粒 kuhung">
-  <meta name="twitter:description" content="复盘 PageGrok 从 1.1.2 到 1.1.3/1.1.4 的改版思路：为什么把 3 次试用改成 10&#43;20 积分与 10 美元年付，如何平衡 AI 推理成本，以及上线后在埋点和支付链路里踩到的坑。">
-  <meta name="twitter:image" content="https://r2-img.kuhung.me/2026/12/8f77ec0fa1358d8c.webp">
+  <meta name="twitter:title" content="AI 产品 PageGrok 插件近期迭代：用户数据分析与优化 | 谷粒 kuhung">
+  <meta name="twitter:description" content="回顾 PageGrok 从 1.1.2 到 1.1.4 的改版思路：试用设计、定价优化">
+  <meta name="twitter:image" content="https://r2-img.kuhung.me/2026/12/79071896c63152b0.webp">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261029-a">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20261029-a">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=20261029-a">
   <link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261029-a">
   <meta name="msapplication-TileColor" content="#da532c">
   <meta name="theme-color" content="#ffffff">
-  <title>PageGrok 1.1.3 复盘：从首答断层到付费闭环的取舍与踩坑 | 谷粒 kuhung</title>
-  <meta name="title" content="PageGrok 1.1.3 复盘：从首答断层到付费闭环的取舍与踩坑 | 谷粒 kuhung">
+  <title>AI 产品 PageGrok 插件近期迭代：用户数据分析与优化 | 谷粒 kuhung</title>
+  <meta name="title" content="AI 产品 PageGrok 插件近期迭代：用户数据分析与优化 | 谷粒 kuhung">
     
   
   <link rel="stylesheet" href="/font/iconfont.css">
@@ -65,7 +65,7 @@ if (!doNotTrack) {
   
   
 
-<script type="application/ld+json">{"@context":"https://schema.org","@id":"https://kuhung.me/posts/pagegrok-1-1-3-paywall-and-unlock-review/","@type":"BlogPosting","articleSection":"posts","author":{"@type":"Person","name":"谷粒","sameAs":["https://x.com/kuhungio","https://github.com/kuhung","https://www.zhihu.com/people/kuhungio","https://www.xiaohongshu.com/user/profile/5c963e85000000001000a0a4","https://space.bilibili.com/48471230"],"url":"https://kuhung.me/"},"dateModified":"2026-12-19T21:16:00+08:00","datePublished":"2026-12-19T21:16:00+08:00","description":"复盘 PageGrok 从 1.1.2 到 1.1.3/1.1.4 的改版思路：为什么把 3 次试用改成 10+20 积分与 10 美元年付，如何平衡 AI 推理成本，以及上线后在埋点和支付链路里踩到的坑。","headline":"PageGrok 1.1.3 复盘：从首答断层到付费闭环的取舍与踩坑","inLanguage":"zh-CN","isPartOf":{"@id":"https://kuhung.me/","@type":"WebSite","name":"谷粒 kuhung"},"keywords":"PageGrok, Chrome插件, AI, 复盘, 商业化","mainEntityOfPage":{"@id":"https://kuhung.me/posts/pagegrok-1-1-3-paywall-and-unlock-review/","@type":"WebPage"},"name":"PageGrok 1.1.3 复盘：从首答断层到付费闭环的取舍与踩坑","publisher":{"@type":"Person","name":"谷粒","sameAs":["https://x.com/kuhungio","https://github.com/kuhung","https://www.zhihu.com/people/kuhungio","https://www.xiaohongshu.com/user/profile/5c963e85000000001000a0a4","https://space.bilibili.com/48471230"],"url":"https://kuhung.me/"},"url":"https://kuhung.me/posts/pagegrok-1-1-3-paywall-and-unlock-review/","wordCount":254}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@id":"https://kuhung.me/posts/pagegrok-1-1-3-paywall-and-unlock-review/","@type":"BlogPosting","articleSection":"posts","author":{"@type":"Person","name":"谷粒","sameAs":["https://x.com/kuhungio","https://github.com/kuhung","https://www.zhihu.com/people/kuhungio","https://www.xiaohongshu.com/user/profile/5c963e85000000001000a0a4","https://space.bilibili.com/48471230"],"url":"https://kuhung.me/"},"dateModified":"2026-12-19T21:16:00+08:00","datePublished":"2026-12-19T21:16:00+08:00","description":"回顾 PageGrok 从 1.1.2 到 1.1.4 的改版思路：试用设计、定价优化","headline":"AI 产品 PageGrok 插件近期迭代：用户数据分析与优化","inLanguage":"zh-CN","isPartOf":{"@id":"https://kuhung.me/","@type":"WebSite","name":"谷粒 kuhung"},"keywords":"PageGrok, Chrome插件, AI, 复盘, 商业化","mainEntityOfPage":{"@id":"https://kuhung.me/posts/pagegrok-1-1-3-paywall-and-unlock-review/","@type":"WebPage"},"name":"AI 产品 PageGrok 插件近期迭代：用户数据分析与优化","publisher":{"@type":"Person","name":"谷粒","sameAs":["https://x.com/kuhungio","https://github.com/kuhung","https://www.zhihu.com/people/kuhungio","https://www.xiaohongshu.com/user/profile/5c963e85000000001000a0a4","https://space.bilibili.com/48471230"],"url":"https://kuhung.me/"},"url":"https://kuhung.me/posts/pagegrok-1-1-3-paywall-and-unlock-review/","wordCount":320}</script>
 </head>
 
   
@@ -117,7 +117,7 @@ if (!doNotTrack) {
       		
 <article class="post-warp" itemscope itemtype="http://schema.org/Article">
     <header class="post-header">
-        <h1 class="post-title" itemprop="name headline">PageGrok 1.1.3 复盘：从首答断层到付费闭环的取舍与踩坑</h1>
+        <h1 class="post-title" itemprop="name headline">AI 产品 PageGrok 插件近期迭代：用户数据分析与优化</h1>
         <div class="post-meta">
                 Written by <a itemprop="name" href="https://kuhung.me/" rel="author">谷粒</a> with ♥
                 <span class="post-time">
@@ -140,17 +140,12 @@ if (!doNotTrack) {
   <div class="post-toc-content always-active">
     <nav id="TableOfContents">
   <ul>
-    <li><a href="#112-之后有了一批活跃用户为什么还没转化">1.1.2 之后：有了一批活跃用户，为什么还没转化</a></li>
-    <li><a href="#改版设计里的几个门道">改版设计里的几个门道</a>
-      <ul>
-        <li><a href="#1-留出两条并行路不强迫单线漏斗">1. 留出两条并行路，不强迫单线漏斗</a></li>
-        <li><a href="#2-邮箱解锁要考虑跨浏览器打开">2. 邮箱解锁要考虑跨浏览器打开</a></li>
-        <li><a href="#3-定价前先算清推理成本账">3. 定价前先算清推理成本账</a></li>
-      </ul>
-    </li>
-    <li><a href="#上线-6-天后预期兑现了一半">上线 6 天后：预期兑现了一半</a></li>
-    <li><a href="#实测踩出来的四个坑">实测踩出来的四个坑</a></li>
-    <li><a href="#下一步怎么看">下一步怎么看</a></li>
+    <li><a href="#产品灵感来源">产品灵感来源</a></li>
+    <li><a href="#指标体系">指标体系</a></li>
+    <li><a href="#活跃转化之谜">活跃转化之谜</a></li>
+    <li><a href="#去-ai-味与所见即所得">去 AI 味与所见即所得</a></li>
+    <li><a href="#改版之后的数据回收">改版之后的数据回收</a></li>
+    <li><a href="#围绕-115-推进商业化与增长">围绕 1.1.5 推进商业化与增长</a></li>
   </ul>
 </nav>
   </div>
@@ -206,85 +201,56 @@ if (!doNotTrack) {
           
 
           <blockquote>
-<p>1.1.2 算是一个里程碑：新装用户打开就能用，面板积累了将近两百个活跃用户，老用户留存也跑到了 41%。但一个问题随之摆在眼前：用得这么顺手，为什么付费转化还是 0？</p>
+<p>大半年前做 PageGrok，最初是为了在本地跑网页总结。后来用户慢慢积累到近五百人，我也把重心转向了商业化：有了一批活跃用户之后，怎么才能跑出真正的留存和付费转化？</p>
 </blockquote>
-<h2 id="112-之后有了一批活跃用户为什么还没转化">1.1.2 之后：有了一批活跃用户，为什么还没转化</h2>
-<p>做完 1.1.2 之后，PageGrok 的基础体验其实已经站住了。新用户不用一上来就折腾本地 Ollama 或外部 API Key，打开侧边栏直接用内置 AI。到 11 月 23 日拉取近 28 天的数据时，扩展面板已经积累了 189 个月活跃用户（每周稳定有四五十人打开使用），自带模型的老用户 7 日复答达到 41%，贡献了八成的回答量。</p>
-<p>产品跑顺了，人也留住了一批，接下来自然要想商业化：为什么有这么一批活跃用户，却一直没有产生真实付费？</p>
-<p>顺着这个问题往下查，我们把原因落在了两块：</p>
+<h2 id="产品灵感来源">产品灵感来源</h2>
+<p>做 PageGrok 的出发点其实是自用。大半年前出现了像 Gemma 4 这类不错的本地模型，我想在浏览器里直接用本地模型总结网页，原因有两个：一是平时会看一些敏感数据，不希望回传给第三方 API 厂商；二是很多时候买的 AI 套餐（比如 coding plan 或 work plan）在浏览器插件里用不上，本地模型能补上这个缺口。</p>
+<p>做完之后我很快意识到一个问题：如果只是自己做着玩，一方面没有持续迭代的动力，另一方面这种工具别人很容易复制。想要走得长远，须考虑商业化。对于没有配置本地模型或 API key 的普通用户，最自然的路径就是提供内置 AI，帮他们省掉前置配置，相当于做一层中转。这就是 1.1.2 把新装用户默认切到内置 AI 的初衷。当然，还有后面的数据支撑，很多用户来了却没有本地模型，白白流失用户。</p>
+<h2 id="指标体系">指标体系</h2>
+<p>在看具体数据之前，先同步产品定位与数据口径。PageGrok 是一款效率类浏览器插件，这类软件不像内容或视频那样缺乏公开参照，业界有大量现成的基准数据。</p>
+<p>出于用数据驱动的职业习惯，我不想凭主观感觉判断一个版本「好不好」，于是按效率工具的行业规范（Amplitude / Mixpanel 区间留存标准）搭了一套从 L1 到 L5 的五层指标，核心关注北极星指标：</p>
 <ul>
-<li><strong>前端引导和第一印象还有摩擦</strong>：近七成新用户在拿到第一次回答之前就离开了，24 小时首答率只有 30.9%。打开侧边栏后还要自己点一次触发，界面上的分隔线和模板化卡片也偏碎；同时官网落地页和文章页里，Chrome 与 Edge 的安装入口也不够统一。</li>
-<li><strong>试用上限和付费路径没有接住</strong>：拿到内置 AI 回答的新用户里，超过四成用完 3 次免费试用就直接停住了，没有继续往下走，内置 AI 的 7 日复答一直停在 0/30。</li>
+<li><strong>L1 获客（周新安装）</strong>：每周首次新安装的用户数（合并统计 Chrome 与 Edge 商店，不含版本更新）。</li>
+<li><strong>L2 激活（24h 首答）</strong>：新装用户在 24 小时内首次获得成功回答的数量。</li>
+<li><strong>L3 北极星（WVU，周价值用户数）</strong>：每周至少完成 1 次有效回答（<code>chat_completed</code>）的去重正式版用户数，只看真正拿到结果的人。</li>
+<li><strong>L4 留存与粘性</strong>：W1 价值留存率（具备完整 7 天观察期的首答用户，在首答后第 1 到第 7 天内再次完成回答的比例）与周粘性（WVU / MVU）。</li>
+<li><strong>L5 商业化</strong>：经后台确认的真实付费并激活使用用户数。</li>
 </ul>
-<p>想清楚这两点，1.1.3 和同期改版的方向就很明确了：一边把插件界面和官网落地页重新梳理一遍，一边把商业化验证的最小闭环搭起来。</p>
-<p>在插件端，我们按 Clean v3 重做了侧边栏视觉：去掉系统页里的横向分隔线，改用柔和底色区块，收紧顶栏和输入区，并把打开侧边栏后的第一步改成自动总结。官网也同步在 12 月 8 日完成了改版，精简页面结构，对齐了 Chrome 与 Edge 双商店入口。</p>
-<p><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-sizes="auto" data-src="https://r2-img.kuhung.me/2026/12/8f77ec0fa1358d8c.webp" alt="PageGrok 1.1.2 侧边栏界面" class="lazyload"><figcaption class="image-caption">PageGrok 1.1.2 侧边栏界面</figcaption></figure></p>
-<p><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-sizes="auto" data-src="https://cdn.magicpatterns.com/previews/os-live/dPJDGuiisSgDwVa91RcQBd/sKFi8h9ceWdMhpwLwNBQac/32612d65-785c-4d2e-aa4f-c0d2873d6fa0.png" alt="PageGrok 1.1.3 Clean v3 侧边栏界面" class="lazyload"><figcaption class="image-caption">PageGrok 1.1.3 Clean v3 侧边栏界面</figcaption></figure></p>
-<h2 id="改版设计里的几个门道">改版设计里的几个门道</h2>
-<p>这次改版把交互收成了四步：打开侧边栏自动总结、对话默认自动保存、匿名 10 积分加邮箱再领 20 积分、上线 US$10 年付通行证（保留 US$5 月付作价格锚点）。实际设计时，有三个细节对做类似 AI 插件比较有参考价值：</p>
-<h3 id="1-留出两条并行路不强迫单线漏斗">1. 留出两条并行路，不强迫单线漏斗</h3>
-<p>很多付费流程喜欢画死一条单线：试用完 -&gt; 填邮箱 -&gt; 再付费。1.1.3 把邮箱解锁和直接付费做成了两条并行路。匿名 10 积分用完后，轻度用户可以填邮箱多领 20 积分继续用；愿意直接买单的人，在侧边栏随时能点进 Stripe 结账，不需要先走一遍邮箱验证。</p>
-<h3 id="2-邮箱解锁要考虑跨浏览器打开">2. 邮箱解锁要考虑跨浏览器打开</h3>
-<p>浏览器插件的邮箱验证有个常见断点：用户在电脑扩展里填了邮箱，却习惯在手机上点开验证邮件。为此我们在官网单独做了 <code>/unlock</code> 落地页，只要点开链接，后端就把 20 积分直接加回提交申请时对应的那一次扩展安装上，不要求点链接的这台设备装着扩展。</p>
-<h3 id="3-定价前先算清推理成本账">3. 定价前先算清推理成本账</h3>
-<p>和传统 SaaS 不同，AI 插件每次请求都在烧边际推理成本。按行业经验，泛用型 AI 侧边栏插件的免费转付费率通常在 <strong>1% 至 3%</strong> ，像 Sider、Monica 这种做全能聚合的头部插件，靠每日严格配额墙把高频用户推向 US$8.3/月 以上的订阅，逻辑是「用一份月费替代多个官方订阅」。</p>
-<p>PageGrok 走的是轻量单页总结路线，定价压到了 US$10 一年（1,500 积分）。12 月 8 日我们拿 TrakToken 的公开价格核过一次账：线上默认用的轻量模型 <code>Gemini 2.5 Flash-Lite</code> 响应快，一个免费用户用满 30 次额度成本只有两美分出头，US$10 年付即使 1,500 积分全用完，模型成本也才约 $1.16，毛利空间很稳；但如果盲目换成单价贵 16 倍的高阶模型（比如 <code>Gemini 4 Hydrogen</code>），1,500 积分满额平均成本会超过 US$18，卖一单亏一单。低客单价产品必须先靠轻量高速模型把毛利和响应速度锁住。</p>
-<h2 id="上线-6-天后预期兑现了一半">上线 6 天后：预期兑现了一半</h2>
-<p>11 月 30 日到 12 月 2 日代码陆续合入，我拉了 12 月 2 日到 7 日前 6 天的 1.1.3 线上数据来对照改版预期：</p>
-<table>
-<thead>
-<tr>
-<th>观察阶段</th>
-<th>关键指标</th>
-<th style="text-align:right">改版前基线（1.1.2）</th>
-<th style="text-align:right">上线 6 天表现（1.1.3）</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>前段首答</td>
-<td>开启试用后拿到首次回答</td>
-<td style="text-align:right">30.9%</td>
-<td style="text-align:right">22/23（95.65%）</td>
-</tr>
-<tr>
-<td>主动互动</td>
-<td>试用用户主动打字提问</td>
-<td style="text-align:right">含在首答内未单拆</td>
-<td style="text-align:right">14/23（60.87%）</td>
-</tr>
-<tr>
-<td>末端转化</td>
-<td>耗尽额度 / 请求邮箱 / 进结账</td>
-<td style="text-align:right">0 收入</td>
-<td style="text-align:right">2 人耗尽 / 1 人申请邮箱 / 1 人建单</td>
-</tr>
-</tbody>
-</table>
-<p>前段预期基本跑通了。「打开即总结」确实把新用户的首答拉到了 22/23，就算剔除打开面板自动触发的总结，主动打字继续追问的比例也有 14/23（60.87%）。</p>
-<p>但商业末端还远没到验证的时候。6 天里只有 2 个人用完前 10 次额度，1 个人点进了结账页，目前还没有可核验的收入数字。换个角度算其实也很正常：按 <strong>1% 至 3%</strong> 的插件转化基准，以我们现在不到两百的月活（周活四五十人）底盘，一周本来也就对应不到两单。样本这么薄的时候，千万不要因为几天没出单就急着改价格。</p>
-<h2 id="实测踩出来的四个坑">实测踩出来的四个坑</h2>
-<p>这 6 天最有价值的收获，其实是数据把埋点和支付链路里的几个隐藏问题全照出来了：</p>
+<h2 id="活跃转化之谜">活跃转化之谜</h2>
+<p>拉取 10 月 26 日至 11 月 22 日（W44–W47）的线上数据，自 8 月 8 日接入埋点统计以来，累计新安装用户达到 478 人（Chrome 与 Edge 商店合并，含版本更新共 561 人）；28 天月价值用户（MVU）有 81 人，周均 WVU 为 23.8 人，周粘性约 29.3%（行业工具类参考区间在 30% 至 60%）。</p>
+<p>整体看着还行，下一步就是下钻：自带模型用户的 W1 价值留存稳定在 25% 至 40% 之间，自身周粘性达到 33.6%（已高于浏览器扩展 10% 至 20% 的健康区间）；而承担商业化预期的内置 AI，新装 24 小时首答率只有 30.9%，拿到回答的用户里超过四成用完 3 次免费试用就停住，内置 AI 的 W1 价值留存为 0%。</p>
+<p>顺着数据往下排查，问题主要集中在两处：<strong>前端引导存在摩擦（进入侧边栏后需手动点击触发，界面分隔线较多），以及 3 次试用上限缺乏后续承接路径</strong>。</p>
+<p>当然，商业化做不起来还有一种可能，就是这个需求本身还不够强。从我自己的日常使用来看，它确实是一个高频工具：每天刷资讯时，结构化的长文章我会让它总结、然后复制同步到我的 gist 里面，每周 Agent 会自动刷一次，看看有什么值得关注和分享的内容；遇到社媒、讨论区这种回帖很多的长页面，一条条翻非常费时间，直接丢给它总结就很省事。</p>
+<p>既然自己都在高频用，有理由把交互和承接链路修好再验证一次。</p>
+<h2 id="去-ai-味与所见即所得">去 AI 味与所见即所得</h2>
+<p>在前端和官网侧，改版主要围绕三件事展开：</p>
 <ol>
-<li>
-<p><strong>把自动总结混进互动率，会严重高估产品表现</strong>
-打开侧边栏就自动总结，如果不做区分，后台报表里的回答完成率会好看得失真。我们在遥测白名单里把自动总结单独拆了出来，和用户主动提交的问题分开记账，才看清「95.65% 拿到总结」和「60.87% 愿意继续问」之间的真实距离。</p>
-</li>
-<li>
-<p><strong>一个人连续点三次购买，报表里看着像三个买家</strong>
-这 6 天 GA4 里记录了 3 次创建结账单的事件，拆开一看全来自同一个人。之前后端作废旧订单失败时依然会放行开新单，不仅导致数据失真，同一用户手里还可能挂着多张未付款订单。我们在 W50 加上了数据库行锁和前置状态核查：建单前先直查 Stripe，已付款直接恢复，状态不明绝不开新单；如果当前安装已经验证过邮箱，结账页直接预填该邮箱，减少重复输入。</p>
-</li>
-<li>
-<p><strong>「前端请求成功」和「用户真正到账」是两回事</strong>
-排查期间发现两个断层：一是此前邮件发送失败时前端仍会上报「请求解锁成功」，用户其实根本没收到信；二是客户端只在扩展重开刷新状态时才补发「解锁完成」事件，如果用户在网页端领完积分没再点开扩展，GA4 里就会显示成零转化。后来我们把发信失败改成明确报错且不发积分，也补上了只读的邮件状态核查接口（查线上 15 条发信记录，14 条正常送达，1 条因收件人格式被拒收）。</p>
-</li>
-<li>
-<p><strong>并行启动与历史串台（1.1.4 顺手收口）</strong>
-自己高频使用和收到的反馈还暴露出一个体验问题：点开侧边栏会先卡在「尚未解析当前网页」几秒钟，原因是拉取模型列表和刷新账户阻塞了首帧渲染；更麻烦的是，自动总结跑到一半时如果点开历史记录，旧的流式请求会把当前网页的正文写进旧历史会话里。12 月 9 日完成的 1.1.4 版本把启动改成了并行异步、首帧先出骨架屏，并在切换历史时直接中止后台旧请求，顺带补齐了返回原网页链接、5 套双模式配色和中文输入法友好的历史检索。</p>
-</li>
+<li><strong>去 AI 味</strong>：去掉官网和侧边栏里模板化的渐变、多余分隔线与卡片装饰，改用浅色区块区分内容，收窄顶栏与输入区高度。</li>
+<li><strong>所见即所得</strong>：早期官网宣传图是让 AI 自己画的，和插件装上后实际打开的样子不统一；新版直接用代码 1:1 复刻侧边栏界面再截图，保证用户看到的就是装上后用起来的界面。</li>
+<li><strong>SEO 与 GEO 意图承接</strong>：重构了文章内容层次，并把官网正文与底部的 Chrome / Edge 双商店入口补全。从自然搜索与 AI 引擎（Google、Bing、ChatGPT）带来的真实访问看，官网 88% 的商店出站点击正是由这些自然入口贡献的，11 月底以来周新装也稳定维持在 51 到 61 人。</li>
 </ol>
-<h2 id="下一步怎么看">下一步怎么看</h2>
-<p>1.1.3 到 1.1.4 这轮改造，把产品体验、试用承接和支付容错的架子搭稳了。接下来不做任何拍脑袋调价，先核清生产账本里那 1 例邮箱请求和 1 例结账用户的真实状态；等 1.1.4 上线商店后，至少稳定观察 7 天、攒够 20 个耗尽额度或进入结账的用户样本，再决定是继续优化内置 AI 转化，还是启动 Plan B，转向围绕自带模型老用户做导出、跨页整理等效率功能的买断制收费。</p>
+<p><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-sizes="auto" data-src="https://r2-img.kuhung.me/2026/12/79071896c63152b0.webp" alt="PageGrok 官网首屏改版前后横向对比" class="lazyload"><figcaption class="image-caption">PageGrok 官网首屏改版前后横向对比</figcaption></figure></p>
+<p><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-sizes="auto" data-src="https://r2-img.kuhung.me/2026/12/1893003952c68025.webp" alt="PageGrok 侧边栏改版前后对比（1.1.2 vs 1.1.3 Clean v3）" class="lazyload"><figcaption class="image-caption">PageGrok 侧边栏改版前后对比（1.1.2 vs 1.1.3 Clean v3）</figcaption></figure></p>
+<p>在插件交互与商业化承接上，1.1.3 收敛为四件事：打开侧边栏自动总结、对话默认自动保存、匿名 10 积分加邮箱再领 20 积分，以及上线 US$10 年付通行证（保留 US$5 月付作为锚点）。</p>
+<p>设计时特意避开了「试用完 -&gt; 填邮箱 -&gt; 才能付费」的强制单线漏斗，把邮箱解锁和直接付费做成了两条并行路：轻度用户可以用邮箱领 20 积分继续用，愿意直接买单的用户在侧边栏随时能点进结账。同时对照行业里泛用 AI 插件 1% 至 3% 的付费基准，结合单次轻量推理成本，把年付门槛定在 US$10。</p>
+<h2 id="改版之后的数据回收">改版之后的数据回收</h2>
+<p>1.1.3（12 月 2 日，W49）与 1.1.4（12 月 9 日，W50）陆续上线后，拉 W44 至 W51（10 月 26 日至 12 月 20 日）连续八周的数据，结合发版节点数据变化：</p>
+<p><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-sizes="auto" data-src="https://r2-img.kuhung.me/2026/12/4aa74d2dbed16659.webp" alt="PageGrok W44–W51 L1新装与L3北极星WVU走势" class="lazyload"><figcaption class="image-caption">PageGrok W44–W51 L1新装与L3北极星WVU走势</figcaption></figure></p>
+<p><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-sizes="auto" data-src="https://r2-img.kuhung.me/2026/12/67aa3ce9d942acc6.webp" alt="PageGrok W44–W51 L4双轨W1价值留存率对照" class="lazyload"><figcaption class="image-caption">PageGrok W44–W51 L4双轨W1价值留存率对照</figcaption></figure></p>
+<p>从这八周的表现里，能得出几个明确的结论：</p>
+<ul>
+<li><strong>正向结果</strong>：自动总结上线后，L2 新装 24 小时内获得任一回答的比例从 30.9% 左右升到了 51.0% 至 59.6%，L3 含自动总结在内的周触达人数也从 18–31 人升至 35–47 人；自带模型用户的 W1 留存依旧稳在 25% 以上，内置 AI 也在 W51 首次出现了 1 个 7 日内复答用户。</li>
+<li><strong>反转发现一（额度放宽反而很少撞墙）</strong>：原本担心 3 次试用太硬导致用户撞墙流失，放宽到 10+20 次后，12 月 2 日至 23 日使用内置 AI 的 88 名商店用户里，69.3%（61 人）只调用了 1 到 3 次，只有 8 人用满 10 次上限、2 人申请邮箱解锁。大部分人根本没走到第 10 次，付费墙几乎没有被触发。</li>
+<li><strong>反转发现二（切强模型换来高延迟，带来用户反馈）</strong>：12 月 14 日（W51）为了提升总结质量，将内置模型从轻量高速的 Flash-Lite 切到了带思考链的 <code>Hydrogen</code>。随后收到用户反馈说「slow（太慢）」。结合线上实际数据分析，一半的网页正文不到 3,666 字符（输入中位数1,539 tokens），首字等待中位数从 1.23 秒拉长到 6.80 秒，同期自动总结后「当日未追问」的比例从 41.7% 升到了 51.3%。对内容不长的网页来说，牺牲几倍延迟去换模型智力，对泛用户而言收益不明显。</li>
+</ul>
+<h2 id="围绕-115-推进商业化与增长">围绕 1.1.5 推进商业化与增长</h2>
+<p>跑完这轮 1.1.2 到 1.1.4 的迭代，重心接下来将在在 1.1.5 版本的商业化验证与增长上：</p>
+<ul>
+<li><strong>把漏斗盘子做大</strong>：行业里泛用 AI 插件的免费转付费率只有 1% 至 3%，以目前每周五六十个新装、二十多个主动 WVU 的体量，样本远不够支撑商业判断，必须继续通过官网内容和双商店分发把自然流量做大。</li>
+<li><strong>按真实负载与用户反馈调整 1.1.5</strong>：针对前 69.3% 用户停在 1 至 3 次的分布，1.1.5 会把匿名免费墙收口到 3 次、邮箱解锁给 10 次，让更多活跃用户触达留资与付费入口；同时把首次自动总结切回轻量快模型压低延迟，把强模型留给用户主动追问的场景。</li>
+<li><strong>帮本地模型用户避坑，顺带承接线上转化</strong>：12 月的线上统计里，Ollama 与 LM Studio 用户有 41.7% 至 54.5% 的请求总耗时超过 20 秒（部分带思考链或魔改小模型出现上百秒等待）。下一步在官网落地页和插件本地设置区直接给出选型建议（如网页阅读优先选非思考的 7B–8B 标准指令模型）；如果用户本机硬件确实带不动或连接异常，引导切换使用响应更稳的线上内置模型，把挫败体验变成帮用户解决问题的转化入口。</li>
+<li><strong>保持与用户的直接互动</strong>：这轮有用户通过邮件反馈问题并陪着一起排查完 bug，这种直接的互动比单纯看报告更有价值。后面希望能维护更多反馈用户。</li>
+</ul>
 <hr>
 <p><a href="/about/">关于作者</a></p>
 
