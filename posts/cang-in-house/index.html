@@ -55,7 +55,7 @@ if (!doNotTrack) {
     
   
   <link rel="stylesheet" href="/font/iconfont.css">
-  <link rel="stylesheet" href="/css/main.min.3d1203d794d803e6ea942db37a5bd792a3dfe3f594062234c5460c5e472575d5.css">
+  <link rel="stylesheet" href="/css/main.min.ea8d971fe36631eeb1d78cd2bef409b21fdcb79449f3ece31adbdf2dbbf4bd59.css">
 
 
   
@@ -76,16 +76,22 @@ if (!doNotTrack) {
         <nav class="navbar">
     <div class="container">
         <div class="navbar-header header-logo">
-        	<a href="https://kuhung.me/">谷粒 kuhung</a>
+            <a href="https://kuhung.me/">谷粒 kuhung</a>
         </div>
         <div class="menu navbar-right">
                 
                 
+                
                 <a class="menu-item" href="/projects/" title="">产品</a>
+                
+                
                 
                 <a class="menu-item" href="/posts/" title="">文章</a>
                 
+                
+                
                 <a class="menu-item" href="/about/" title="">关于</a>
+                
                 
         </div>
     </div>
@@ -102,11 +108,17 @@ if (!doNotTrack) {
           <div class="menu" id="mobile-menu">
                 
                 
+                
                 <a class="menu-item" href="/projects/" title="">产品</a>
+                
+                
                 
                 <a class="menu-item" href="/posts/" title="">文章</a>
                 
+                
+                
                 <a class="menu-item" href="/about/" title="">关于</a>
+                
                 
         </div>
     </div>
@@ -114,8 +126,7 @@ if (!doNotTrack) {
 
     	 <main class="main">
           <div class="container">
-      		
-<article class="post-warp" itemscope itemtype="http://schema.org/Article">
+      		<article class="post-warp" itemscope itemtype="http://schema.org/Article">
     <header class="post-header">
         <h1 class="post-title" itemprop="name headline">接入富途券商 API，用 AI 接管投资仓位（ in-house 仓位管理）</h1>
         <div class="post-meta">
@@ -129,8 +140,6 @@ if (!doNotTrack) {
                         <a href="https://kuhung.me/categories/%E7%BB%8F%E9%AA%8C%E5%88%86%E4%BA%AB/"> 经验分享 </a>
                         
                 </span>
-
-                |
         </div>
     </header>
 
@@ -165,37 +174,123 @@ if (!doNotTrack) {
 </div>
 
 <script type="text/javascript">
-  window.onload = function () {
-    var fix = $('.post-toc');
-    var end = $('.post-comment');
-    var fixTop = fix.offset().top, fixHeight = fix.height();
-    var endTop, miss;
-    var offsetTop = fix[0].offsetTop;
-
-    $(window).scroll(function () {
-      var docTop = Math.max(document.body.scrollTop, document.documentElement.scrollTop);
-
-      if (end.length > 0) {
-        endTop = end.offset().top;
-        miss = endTop - docTop - fixHeight;
+  (function () {
+    function initToc() {
+      var fix = document.querySelector('.post-toc');
+      if (!fix) {
+        return;
       }
 
-      if (fixTop < docTop) {
-        fix.css({ 'position': 'fixed' });
-        if ((end.length > 0) && (endTop < (docTop + fixHeight))) {
-          fix.css({ top: miss });
-        } else {
-          fix.css({ top: 0 });
+      var end = document.querySelector('.post-comment') || document.querySelector('.site-footer');
+      var fixTop = 0;
+      var fixHeight = 0;
+      var offsetTop = 0;
+      var measured = false;
+      var ticking = false;
+
+      function getScrollTop() {
+        return window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      }
+
+      function measureToc() {
+        fix.style.position = 'absolute';
+        fix.style.top = '';
+        offsetTop = fix.offsetTop;
+        fixHeight = fix.offsetHeight;
+        fixTop = fix.getBoundingClientRect().top + getScrollTop();
+        measured = fixHeight > 0;
+      }
+
+      function resetToc() {
+        fix.style.position = 'absolute';
+        fix.style.top = measured ? (offsetTop + 'px') : '';
+      }
+
+      function updateToc() {
+        ticking = false;
+
+        if (window.getComputedStyle(fix).display === 'none') {
+          resetToc();
+          return;
         }
-      } else {
-        fix.css({ 'position': 'absolute' });
-        fix.css({ top: offsetTop });
-      }
-    })
-  }
-</script>
 
-    <div class="post-content">
+        if (!measured) {
+          measureToc();
+          if (!measured) {
+            return;
+          }
+        }
+
+        var docTop = getScrollTop();
+        var endTop;
+        var miss;
+
+        if (end) {
+          endTop = end.getBoundingClientRect().top + docTop;
+          miss = endTop - docTop - fixHeight;
+        }
+
+        if (fixTop < docTop) {
+          fix.style.position = 'fixed';
+          if (end && endTop < (docTop + fixHeight)) {
+            fix.style.top = miss + 'px';
+          } else {
+            fix.style.top = '0px';
+          }
+        } else {
+          resetToc();
+        }
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateToc);
+        }
+      }
+
+      function onRemeasure() {
+        measured = false;
+        onScroll();
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onRemeasure, { passive: true });
+      window.addEventListener('load', onRemeasure);
+      updateToc();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initToc);
+    } else {
+      initToc();
+    }
+  })();
+</script>
+<style>
+      .post-matrix-cta { margin: 28px 0; }
+      .post-matrix-card {
+        display: block;
+        border: 1px solid #eee;
+        padding: 15px 18px;
+        text-decoration: none !important;
+        transition: border-color .2s ease, background-color .2s ease;
+      }
+      .post-matrix-card:hover { border-color: #2d96bd; background-color: rgba(45, 150, 189, .03); }
+      .post-matrix-card:focus-visible { outline: 2px solid #2d96bd; outline-offset: 3px; }
+      .post-matrix-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 6px; }
+      .post-matrix-badge { font-size: 12px; color: #2d96bd; font-weight: 600; letter-spacing: .3px; }
+      .post-matrix-domain { font-size: 12px; color: #87878d; word-break: break-all; }
+      .post-matrix-title { font-size: 16px; font-weight: 600; color: #161209; line-height: 1.5; }
+      .post-matrix-card:hover .post-matrix-title { color: #2d96bd; }
+      .post-matrix-desc { font-size: 13px; color: #4a4b50; line-height: 1.75; margin-top: 4px; }
+      .dark-theme .post-matrix-card { border-color: #3b3d42; }
+      .dark-theme .post-matrix-badge { color: #58b4d6; }
+      .dark-theme .post-matrix-title { color: #e2e3e8; }
+      .dark-theme .post-matrix-card:hover .post-matrix-title { color: #58b4d6; }
+      .dark-theme .post-matrix-desc { color: #a9a9b3; }
+      .dark-theme .post-matrix-domain { color: #a0a1aa; }
+    </style><div class="post-content">
         
 
         
@@ -211,8 +306,6 @@ if (!doNotTrack) {
 
           
           
-          
-
           <p>毕业以来，我的财务一直通过记账的方式进行归集。早期通过 GoodNotes 进行手动记账，好处是可以手动批注。后来迁移到了 Notion，原因是发现需要记录的东西很固定，每次复制旧的内容到新日期，接着修改数值即可。而且，使用 Notion 能够很方便地按类型进行归类和计算，较为方便看到每个月的动态状况。</p>
 <p>但是后来，随着投资标的的分散，每次在券商上算账都要耗费不少的心力。需要计算杠杆、货币转换。这让我逐渐厌倦。想知道&quot;投资账户一共有多少资金&quot;，需要打开富途和雪盈两个 App 分别计算再合并。随着最近大模型的进一步发展，是时候用 Claude 写个 in-house 的仓位管理工具了。不少人 vibe coding 的第一步，都是搞些什么记账、todo 和番茄闹钟，这回也落回这三大件上了。</p>
 <p>做 in-house 的仓位管理，目的是让 AI 能直接碰到持仓数据，进行交互分析和建议。包含四个方面的功能：分析持仓、计算收益、策略回测，以及最终的自动下单。手动记账时代，数据在 Notion 表格里，大模型要获取需要转个弯。现在，券商数据直接接入之后，它才有可能真正帮你干活。</p>
@@ -224,7 +317,16 @@ if (!doNotTrack) {
 <p><strong>绩效回顾与归因。</strong> 能汇总看近 1 个月、半年、一年的区间收益。赚了多少、亏了多少、钱分布在哪些市场和币种里、不同资产的总体占比情况是多少。这个事之前手动基本无法做到，只能分平台看出赚了还是亏了。要对照沪深三百、纳斯达克这类计算超额收益，还需要手动转换，非常麻烦。</p>
 <p><strong>策略构建与回测。</strong> 有了历史 K 线数据之后，就可以让 AI 帮忙回测：&ldquo;如果过去一年按某个策略操作，结果会怎样？&ldquo;这是手动记账完全做不到的事，也是我做这个系统最想达到的目标。因为我在仓满量化那边有很多的点子，需要真实线上数据回测来说明情况。</p>
 <p><strong>下单信号。</strong> 有了上述的策略，进一步的就是生成交易信号。当然自动下单两个平台也是支持的，但是由于我的持仓不多、交易频次不高，所以暂不考虑自动化交易。能有信号也不错了。</p>
-<h2 id="券商特点">券商特点</h2>
+<aside class="post-matrix-cta" aria-label="相关产品推荐">
+    <a class="post-matrix-card" href="https://www.quantfull.com/" target="_blank" rel="noopener" data-matrix-surface="post_mid_cta" data-matrix-target="quantfull">
+        <div class="post-matrix-head">
+            <span class="post-matrix-badge">配套量化投研库</span>
+            <span class="post-matrix-domain">www.quantfull.com &nearr;</span>
+        </div>
+        <div class="post-matrix-title">QuantFull 仓满量化</div>
+        <div class="post-matrix-desc">系统拆解《101 个量化因子》与《151 个交易策略》，附可复现回测与因子图谱。</div>
+    </a>
+</aside><h2 id="券商特点">券商特点</h2>
 <p>两家券商开放了什么能力，直接决定了系统怎么设计。富途的 API 近期一直有在迭代，还加入了 skills 功能，看起来有模有样。雪盈则比较保守，在几年前发布后，基本没见怎么迭代。</p>
 <p><strong>富途</strong>是自营全链路券商，自持牌照、自建行情系统。API 能力很完整，行情、交易、推送都有，实时报价、历史 K 线、盘口深度全覆盖。接入门槛也更高，需要在本地跑一个网关程序。</p>
 <p><strong>雪盈</strong>是轻资产互联网券商，底层执行和清算依托盈透（Interactive Brokers）。它开放的 API 非常精简，一共就 10 个接口，全部是交易和账户类的：查持仓、查资金、查成交、下单、撤单。没有实时报价，没有 K 线，没有任何行情数据。</p>
@@ -271,8 +373,7 @@ if (!doNotTrack) {
 </ul>
 <hr>
 <p><a href="/about/">关于作者</a></p>
-
-    </div>
+</div>
 
     <div class="post-copyright">
             
@@ -396,14 +497,17 @@ if (!doNotTrack) {
             margin-top: 28px;
             text-align: left;
         }
+        .dark-theme .footer-inner { border-top-color: #3b3d42; }
+        .dark-theme .footer-col .footer-col-title { color: #e2e3e8; }
+        .dark-theme .footer-col a { color: #a9a9b3; }
+        .dark-theme .footer-col .footer-plain { color: #a0a1aa; }
         @media (max-width: 767px) {
             .footer-inner { padding: 28px 20px 24px; }
             .footer-cols { flex-direction: column; gap: 20px; }
         }
     </style>
     <div class="footer-inner">
-        <div class="footer-cols">
-            <div class="footer-col">
+        <div class="footer-cols"><div class="footer-col">
                 <div class="footer-col-title">产品</div>
                 <a href="/projects/#ai-%e5%b7%a5%e5%85%b7">AI 工具</a><a href="/projects/#%e9%87%8f%e5%8c%96%e4%b8%8e%e9%87%91%e8%9e%8d">量化与金融</a><a href="/projects/#%e9%93%be%e4%b8%8a%e6%95%b0%e6%8d%ae">链上数据</a><a href="/projects/#%e7%9f%a5%e8%af%86%e5%9b%be%e8%b0%b1%e4%b8%8e%e5%8f%af%e8%a7%86%e5%8c%96">知识图谱与可视化</a><a href="/projects/#%e5%aa%92%e4%bd%93%e4%b8%8e%e5%88%9b%e4%bd%9c">媒体与创作</a><a href="/projects/#%e5%ad%a6%e4%b9%a0%e4%b8%8e%e8%b6%a3%e5%91%b3%e5%b7%a5%e5%85%b7">学习与趣味工具</a>
             </div>
@@ -418,13 +522,10 @@ if (!doNotTrack) {
                 <span class="footer-plain"><a href="https://x.com/kuhungio" target="_blank" rel="me noopener">X</a> / <a href="https://github.com/kuhung" target="_blank" rel="me noopener">GitHub</a></span>
                 <span class="footer-plain"><a href="https://www.zhihu.com/people/kuhungio" target="_blank" rel="me noopener">知乎</a> / <a href="https://www.xiaohongshu.com/user/profile/5c963e85000000001000a0a4" target="_blank" rel="me noopener">小红书</a></span>
                 <a href="/images/post/wechat.JPG" target="_blank" rel="noopener">微信公众号</a>
-            </div>
-        </div>
+            </div></div>
         <div class="copyright">
             &copy;
-            <span itemprop="copyrightYear">2016 &ndash; 2026</span>
-            <span class="author" itemprop="copyrightHolder"><a href="https://kuhung.me/">谷粒</a></span>
-            
+            <span itemprop="copyrightYear">2016 &ndash; 2026</span><span class="author" itemprop="copyrightHolder"><a href="https://kuhung.me/">谷粒</a></span>
             &middot; Powered by <a href="https://gohugo.io/" target="_blank" rel="external nofollow">Hugo</a> &amp; <a href="https://github.com/liuzc/leaveit" target="_blank" rel="external nofollow">LeaveIt</a>
         </div>
     </div>
@@ -451,13 +552,14 @@ if (!doNotTrack) {
 
     
      <link href="//cdn.bootcdn.net/ajax/libs/lightgallery/1.10.0/css/lightgallery.min.css" rel="stylesheet">  
-      
-     <script src="/js/vendor_gallery.min.js" async="" ></script>
+     
+     <script src="/js/vendor_gallery.min.27a065d101b30bcad82291d196c3b4ad0769c7d74bb1f876ca9fb0e48d184ba7.js" defer></script>
     
   
 
 
 
+<script defer src="/js/matrix-tracking.js"></script>
 
      </div>
   </body>

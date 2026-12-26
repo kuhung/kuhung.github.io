@@ -55,7 +55,7 @@ if (!doNotTrack) {
     
   
   <link rel="stylesheet" href="/font/iconfont.css">
-  <link rel="stylesheet" href="/css/main.min.3d1203d794d803e6ea942db37a5bd792a3dfe3f594062234c5460c5e472575d5.css">
+  <link rel="stylesheet" href="/css/main.min.ea8d971fe36631eeb1d78cd2bef409b21fdcb79449f3ece31adbdf2dbbf4bd59.css">
 
 
   
@@ -63,47 +63,108 @@ if (!doNotTrack) {
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
 <script>
-    document.addEventListener("DOMContentLoaded", function() {
+    (function () {
+        var cleaned = false;
+        var rendered = false;
+
         function cleanMath(content) {
             return content
                 .replace(/<em>(.*?)<\/em>/g, '_$1_')
                 .replace(/<strong>(.*?)<\/strong>/g, '**$1**')
-                .replace(/&lt;/g, '<')
-                .replace(/&gt;/g, '>')
-                .replace(/&amp;/g, '&')
                 .replace(/(^|[^\\])%/g, '$1\\%')
                 .replace(/\\text\{([^{}]*)\}/g, function(m, inner) {
                     return '\\text{' + inner.replace(/\\?_/g, '\\_') + '}';
                 });
         }
 
-        
-        document.querySelectorAll('p, li, div').forEach(el => {
-            if (el.innerHTML.includes('$') || el.innerHTML.includes('\\[')) {
-                let html = el.innerHTML;
-                html = html.replace(/\$\$([\s\S]*?)\$\$/g, function(match, inner) {
-                    return '$$' + cleanMath(inner) + '$$';
-                });
-                html = html.replace(/\\\[([\s\S]*?)\\\]/g, function(match, inner) {
-                    return '\\[' + cleanMath(inner) + '\\]';
-                });
-                html = html.replace(/\$([^\$\n]+?)\$/g, function(match, inner) {
-                    return '$' + cleanMath(inner) + '$';
-                });
-                el.innerHTML = html;
+        function cleanMathInHtmlSegment(html) {
+            if (!html || (html.indexOf('$') === -1 && html.indexOf('\\[') === -1)) {
+                return html;
             }
-        });
+            html = html.replace(/\$\$([\s\S]*?)\$\$/g, function(match, inner) {
+                return '$$' + cleanMath(inner) + '$$';
+            });
+            html = html.replace(/\\\[([\s\S]*?)\\\]/g, function(match, inner) {
+                return '\\[' + cleanMath(inner) + '\\]';
+            });
+            html = html.replace(/\$([^\$\n]+?)\$/g, function(match, inner) {
+                return '$' + cleanMath(inner) + '$';
+            });
+            return html;
+        }
 
-        renderMathInElement(document.body, {
-            delimiters: [
-                {left: '$$', right: '$$', display: true},
-                {left: '\\[', right: '\\]', display: true},
-                {left: '$', right: '$', display: false},
-                {left: '\\(', right: '\\)', display: false}
-            ],
-            throwOnError : false
-        });
-    });
+        function cleanMathBlocks() {
+            if (cleaned) return;
+            cleaned = true;
+            var root = document.querySelector('.post-content') || document.body;
+            
+            root.querySelectorAll('p, li, td, th').forEach(function (el) {
+                if (el.querySelector('ul, ol, div, pre, button, script, style, svg')) {
+                    return;
+                }
+                var raw = el.innerHTML;
+                if (raw.indexOf('$') === -1 && raw.indexOf('\\[') === -1) {
+                    return;
+                }
+                var codeTokens = [];
+                var protectedHtml = raw.replace(/<code\b[^>]*>[\s\S]*?<\/code>/gi, function (m) {
+                    var token = '\u0000CODE_' + codeTokens.length + '\u0000';
+                    codeTokens.push(m);
+                    return token;
+                });
+                var updated = cleanMathInHtmlSegment(protectedHtml);
+                if (updated !== protectedHtml) {
+                    updated = updated.replace(/\u0000CODE_(\d+)\u0000/g, function (_, idx) {
+                        return codeTokens[Number(idx)] || '';
+                    });
+                    el.innerHTML = updated;
+                }
+            });
+        }
+
+        function attemptRender() {
+            if (rendered) {
+                return true;
+            }
+            if (typeof window.katex === 'undefined' || typeof renderMathInElement !== 'function') {
+                return false;
+            }
+            cleanMathBlocks();
+            try {
+                var scope = document.querySelector('.post-warp') || document.body;
+                renderMathInElement(scope, {
+                    delimiters: [
+                        {left: '$$', right: '$$', display: true},
+                        {left: '\\[', right: '\\]', display: true},
+                        {left: '$', right: '$', display: false},
+                        {left: '\\(', right: '\\)', display: false}
+                    ],
+                    throwOnError: false
+                });
+                rendered = true;
+                return true;
+            } catch (err) {
+                return false;
+            }
+        }
+
+        function initMath() {
+            if (attemptRender()) {
+                return;
+            }
+            window.addEventListener('load', attemptRender);
+            var autoRenderScript = document.querySelector('script[src*="auto-render"]');
+            if (autoRenderScript) {
+                autoRenderScript.addEventListener('load', attemptRender);
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initMath);
+        } else {
+            initMath();
+        }
+    })();
 </script>
 
   
@@ -124,16 +185,22 @@ if (!doNotTrack) {
         <nav class="navbar">
     <div class="container">
         <div class="navbar-header header-logo">
-        	<a href="https://kuhung.me/">谷粒 kuhung</a>
+            <a href="https://kuhung.me/">谷粒 kuhung</a>
         </div>
         <div class="menu navbar-right">
                 
                 
+                
                 <a class="menu-item" href="/projects/" title="">产品</a>
+                
+                
                 
                 <a class="menu-item" href="/posts/" title="">文章</a>
                 
+                
+                
                 <a class="menu-item" href="/about/" title="">关于</a>
+                
                 
         </div>
     </div>
@@ -150,11 +217,17 @@ if (!doNotTrack) {
           <div class="menu" id="mobile-menu">
                 
                 
+                
                 <a class="menu-item" href="/projects/" title="">产品</a>
+                
+                
                 
                 <a class="menu-item" href="/posts/" title="">文章</a>
                 
+                
+                
                 <a class="menu-item" href="/about/" title="">关于</a>
+                
                 
         </div>
     </div>
@@ -162,8 +235,7 @@ if (!doNotTrack) {
 
     	 <main class="main">
           <div class="container">
-      		
-<article class="post-warp" itemscope itemtype="http://schema.org/Article">
+      		<article class="post-warp" itemscope itemtype="http://schema.org/Article">
     <header class="post-header">
         <h1 class="post-title" itemprop="name headline">个人量化选股（二）：标的池怎么选，以及多路召回与双轨粗排</h1>
         <div class="post-meta">
@@ -177,8 +249,6 @@ if (!doNotTrack) {
                         <a href="https://kuhung.me/categories/%E7%BB%8F%E9%AA%8C%E5%88%86%E4%BA%AB/"> 经验分享 </a>
                         
                 </span>
-
-                |
         </div>
     </header>
 
@@ -217,37 +287,123 @@ if (!doNotTrack) {
 </div>
 
 <script type="text/javascript">
-  window.onload = function () {
-    var fix = $('.post-toc');
-    var end = $('.post-comment');
-    var fixTop = fix.offset().top, fixHeight = fix.height();
-    var endTop, miss;
-    var offsetTop = fix[0].offsetTop;
-
-    $(window).scroll(function () {
-      var docTop = Math.max(document.body.scrollTop, document.documentElement.scrollTop);
-
-      if (end.length > 0) {
-        endTop = end.offset().top;
-        miss = endTop - docTop - fixHeight;
+  (function () {
+    function initToc() {
+      var fix = document.querySelector('.post-toc');
+      if (!fix) {
+        return;
       }
 
-      if (fixTop < docTop) {
-        fix.css({ 'position': 'fixed' });
-        if ((end.length > 0) && (endTop < (docTop + fixHeight))) {
-          fix.css({ top: miss });
-        } else {
-          fix.css({ top: 0 });
+      var end = document.querySelector('.post-comment') || document.querySelector('.site-footer');
+      var fixTop = 0;
+      var fixHeight = 0;
+      var offsetTop = 0;
+      var measured = false;
+      var ticking = false;
+
+      function getScrollTop() {
+        return window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      }
+
+      function measureToc() {
+        fix.style.position = 'absolute';
+        fix.style.top = '';
+        offsetTop = fix.offsetTop;
+        fixHeight = fix.offsetHeight;
+        fixTop = fix.getBoundingClientRect().top + getScrollTop();
+        measured = fixHeight > 0;
+      }
+
+      function resetToc() {
+        fix.style.position = 'absolute';
+        fix.style.top = measured ? (offsetTop + 'px') : '';
+      }
+
+      function updateToc() {
+        ticking = false;
+
+        if (window.getComputedStyle(fix).display === 'none') {
+          resetToc();
+          return;
         }
-      } else {
-        fix.css({ 'position': 'absolute' });
-        fix.css({ top: offsetTop });
-      }
-    })
-  }
-</script>
 
-    <div class="post-content">
+        if (!measured) {
+          measureToc();
+          if (!measured) {
+            return;
+          }
+        }
+
+        var docTop = getScrollTop();
+        var endTop;
+        var miss;
+
+        if (end) {
+          endTop = end.getBoundingClientRect().top + docTop;
+          miss = endTop - docTop - fixHeight;
+        }
+
+        if (fixTop < docTop) {
+          fix.style.position = 'fixed';
+          if (end && endTop < (docTop + fixHeight)) {
+            fix.style.top = miss + 'px';
+          } else {
+            fix.style.top = '0px';
+          }
+        } else {
+          resetToc();
+        }
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateToc);
+        }
+      }
+
+      function onRemeasure() {
+        measured = false;
+        onScroll();
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onRemeasure, { passive: true });
+      window.addEventListener('load', onRemeasure);
+      updateToc();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initToc);
+    } else {
+      initToc();
+    }
+  })();
+</script>
+<style>
+      .post-matrix-cta { margin: 28px 0; }
+      .post-matrix-card {
+        display: block;
+        border: 1px solid #eee;
+        padding: 15px 18px;
+        text-decoration: none !important;
+        transition: border-color .2s ease, background-color .2s ease;
+      }
+      .post-matrix-card:hover { border-color: #2d96bd; background-color: rgba(45, 150, 189, .03); }
+      .post-matrix-card:focus-visible { outline: 2px solid #2d96bd; outline-offset: 3px; }
+      .post-matrix-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 6px; }
+      .post-matrix-badge { font-size: 12px; color: #2d96bd; font-weight: 600; letter-spacing: .3px; }
+      .post-matrix-domain { font-size: 12px; color: #87878d; word-break: break-all; }
+      .post-matrix-title { font-size: 16px; font-weight: 600; color: #161209; line-height: 1.5; }
+      .post-matrix-card:hover .post-matrix-title { color: #2d96bd; }
+      .post-matrix-desc { font-size: 13px; color: #4a4b50; line-height: 1.75; margin-top: 4px; }
+      .dark-theme .post-matrix-card { border-color: #3b3d42; }
+      .dark-theme .post-matrix-badge { color: #58b4d6; }
+      .dark-theme .post-matrix-title { color: #e2e3e8; }
+      .dark-theme .post-matrix-card:hover .post-matrix-title { color: #58b4d6; }
+      .dark-theme .post-matrix-desc { color: #a9a9b3; }
+      .dark-theme .post-matrix-domain { color: #a0a1aa; }
+    </style><div class="post-content">
         
 
         
@@ -263,8 +419,6 @@ if (!doNotTrack) {
 
           
           
-          
-
           <p>在上一篇<a href="/posts/stock-selection-macro-asset-allocation-and-framework/">《个人量化选股（一）：大类资产配置与量化选股分层》</a>中，我们对比了夏普率优先与几何复利优先两种目标函数，通过资产穿透、代理映射、参数求解与跨周期回测检验，推导出了美股（47.5%）、日股（14.5%）、中国资产（9.5%）等各大市场之间的目标配比，并在股票预算内部切分了核心宽基底仓（约 70%）与卫星轮动个股（约 30%）（早期组合诊断也可参考<a href="/posts/optimizing-my-portfolio-with-ai-from-macro-allocation-to-us-stock-holdings/">《用 AI 优化我的投资组合》</a>）。</p>
 <p>这也是我最近在 <a href="https://www.quantfull.com">QuantFull</a> 整理的「个人量化选股实战体系」的第二篇。大方向定好之后，我们面对的是一个更具体的工程问题：各个市场用于轮动的卫星个股，到底应该从哪些标的里面挑选？</p>
 <p>这属于整个选股体系的第二层：候选池召回与双轨粗排。</p>
@@ -349,7 +503,16 @@ if (!doNotTrack) {
 </tbody>
 </table>
 <p>数据呈现极度右偏。港股的成交额中位数只有 24.6 万港元，美股有一半以上是场外粉单和空壳公司。全市场通抓，抓进来的大部分都是缺乏流动性的僵尸股。这些标的偶尔有一两笔小额成交拉动价格，在动量系统里会被误判成放量突破，给后续选股制造大量噪音。</p>
-<h2 id="从数据分析推导客观筛选门槛">从数据分析推导客观筛选门槛</h2>
+<aside class="post-matrix-cta" aria-label="相关产品推荐">
+    <a class="post-matrix-card" href="https://www.quantfull.com/" target="_blank" rel="noopener" data-matrix-surface="post_mid_cta" data-matrix-target="quantfull">
+        <div class="post-matrix-head">
+            <span class="post-matrix-badge">配套量化投研库</span>
+            <span class="post-matrix-domain">www.quantfull.com &nearr;</span>
+        </div>
+        <div class="post-matrix-title">QuantFull 仓满量化</div>
+        <div class="post-matrix-desc">系统拆解《101 个量化因子》与《151 个交易策略》，附可复现回测与因子图谱。</div>
+    </a>
+</aside><h2 id="从数据分析推导客观筛选门槛">从数据分析推导客观筛选门槛</h2>
 <p>为了让不同市场的股票能在合理的池子里竞争，我们需要设定流动性与市值的准入门槛。</p>
 <p>如果凭直觉给门槛拍一个规整的整数，比如随手定个 200 亿市值、1 亿日成交额，往往会带有明显的凑整偏好和盲区。在量化系统中，门槛需要从实际数据分布和交易成本中推导出来。</p>
 <p>为了看清各市场的真实分布，我们绘制了三地市场的对数散点分布、累计贡献曲线与内生拐点图：</p>
@@ -663,8 +826,7 @@ if (!doNotTrack) {
 </ul>
 <hr>
 <p><a href="/about/">关于作者</a></p>
-
-    </div>
+</div>
 
     <div class="post-copyright">
             
@@ -794,14 +956,17 @@ if (!doNotTrack) {
             margin-top: 28px;
             text-align: left;
         }
+        .dark-theme .footer-inner { border-top-color: #3b3d42; }
+        .dark-theme .footer-col .footer-col-title { color: #e2e3e8; }
+        .dark-theme .footer-col a { color: #a9a9b3; }
+        .dark-theme .footer-col .footer-plain { color: #a0a1aa; }
         @media (max-width: 767px) {
             .footer-inner { padding: 28px 20px 24px; }
             .footer-cols { flex-direction: column; gap: 20px; }
         }
     </style>
     <div class="footer-inner">
-        <div class="footer-cols">
-            <div class="footer-col">
+        <div class="footer-cols"><div class="footer-col">
                 <div class="footer-col-title">产品</div>
                 <a href="/projects/#ai-%e5%b7%a5%e5%85%b7">AI 工具</a><a href="/projects/#%e9%87%8f%e5%8c%96%e4%b8%8e%e9%87%91%e8%9e%8d">量化与金融</a><a href="/projects/#%e9%93%be%e4%b8%8a%e6%95%b0%e6%8d%ae">链上数据</a><a href="/projects/#%e7%9f%a5%e8%af%86%e5%9b%be%e8%b0%b1%e4%b8%8e%e5%8f%af%e8%a7%86%e5%8c%96">知识图谱与可视化</a><a href="/projects/#%e5%aa%92%e4%bd%93%e4%b8%8e%e5%88%9b%e4%bd%9c">媒体与创作</a><a href="/projects/#%e5%ad%a6%e4%b9%a0%e4%b8%8e%e8%b6%a3%e5%91%b3%e5%b7%a5%e5%85%b7">学习与趣味工具</a>
             </div>
@@ -816,13 +981,10 @@ if (!doNotTrack) {
                 <span class="footer-plain"><a href="https://x.com/kuhungio" target="_blank" rel="me noopener">X</a> / <a href="https://github.com/kuhung" target="_blank" rel="me noopener">GitHub</a></span>
                 <span class="footer-plain"><a href="https://www.zhihu.com/people/kuhungio" target="_blank" rel="me noopener">知乎</a> / <a href="https://www.xiaohongshu.com/user/profile/5c963e85000000001000a0a4" target="_blank" rel="me noopener">小红书</a></span>
                 <a href="/images/post/wechat.JPG" target="_blank" rel="noopener">微信公众号</a>
-            </div>
-        </div>
+            </div></div>
         <div class="copyright">
             &copy;
-            <span itemprop="copyrightYear">2016 &ndash; 2026</span>
-            <span class="author" itemprop="copyrightHolder"><a href="https://kuhung.me/">谷粒</a></span>
-            
+            <span itemprop="copyrightYear">2016 &ndash; 2026</span><span class="author" itemprop="copyrightHolder"><a href="https://kuhung.me/">谷粒</a></span>
             &middot; Powered by <a href="https://gohugo.io/" target="_blank" rel="external nofollow">Hugo</a> &amp; <a href="https://github.com/liuzc/leaveit" target="_blank" rel="external nofollow">LeaveIt</a>
         </div>
     </div>
@@ -849,13 +1011,14 @@ if (!doNotTrack) {
 
     
      <link href="//cdn.bootcdn.net/ajax/libs/lightgallery/1.10.0/css/lightgallery.min.css" rel="stylesheet">  
-      
-     <script src="/js/vendor_gallery.min.js" async="" ></script>
+     
+     <script src="/js/vendor_gallery.min.27a065d101b30bcad82291d196c3b4ad0769c7d74bb1f876ca9fb0e48d184ba7.js" defer></script>
     
   
 
 
 
+<script defer src="/js/matrix-tracking.js"></script>
 
      </div>
   </body>

@@ -55,7 +55,7 @@ if (!doNotTrack) {
     
   
   <link rel="stylesheet" href="/font/iconfont.css">
-  <link rel="stylesheet" href="/css/main.min.3d1203d794d803e6ea942db37a5bd792a3dfe3f594062234c5460c5e472575d5.css">
+  <link rel="stylesheet" href="/css/main.min.ea8d971fe36631eeb1d78cd2bef409b21fdcb79449f3ece31adbdf2dbbf4bd59.css">
 
 
   
@@ -76,16 +76,22 @@ if (!doNotTrack) {
         <nav class="navbar">
     <div class="container">
         <div class="navbar-header header-logo">
-        	<a href="https://kuhung.me/">谷粒 kuhung</a>
+            <a href="https://kuhung.me/">谷粒 kuhung</a>
         </div>
         <div class="menu navbar-right">
                 
                 
+                
                 <a class="menu-item" href="/projects/" title="">产品</a>
+                
+                
                 
                 <a class="menu-item" href="/posts/" title="">文章</a>
                 
+                
+                
                 <a class="menu-item" href="/about/" title="">关于</a>
+                
                 
         </div>
     </div>
@@ -102,11 +108,17 @@ if (!doNotTrack) {
           <div class="menu" id="mobile-menu">
                 
                 
+                
                 <a class="menu-item" href="/projects/" title="">产品</a>
+                
+                
                 
                 <a class="menu-item" href="/posts/" title="">文章</a>
                 
+                
+                
                 <a class="menu-item" href="/about/" title="">关于</a>
+                
                 
         </div>
     </div>
@@ -114,8 +126,7 @@ if (!doNotTrack) {
 
     	 <main class="main">
           <div class="container">
-      		
-<article class="post-warp" itemscope itemtype="http://schema.org/Article">
+      		<article class="post-warp" itemscope itemtype="http://schema.org/Article">
     <header class="post-header">
         <h1 class="post-title" itemprop="name headline">Muse 留存数据：次留 73% 与双周 22% 背后的口径与思考</h1>
         <div class="post-meta">
@@ -129,8 +140,6 @@ if (!doNotTrack) {
                         <a href="https://kuhung.me/categories/%E4%BA%A7%E5%93%81%E8%A7%82%E5%AF%9F/"> 产品观察 </a>
                         
                 </span>
-
-                |
         </div>
     </header>
 
@@ -151,37 +160,123 @@ if (!doNotTrack) {
 </div>
 
 <script type="text/javascript">
-  window.onload = function () {
-    var fix = $('.post-toc');
-    var end = $('.post-comment');
-    var fixTop = fix.offset().top, fixHeight = fix.height();
-    var endTop, miss;
-    var offsetTop = fix[0].offsetTop;
-
-    $(window).scroll(function () {
-      var docTop = Math.max(document.body.scrollTop, document.documentElement.scrollTop);
-
-      if (end.length > 0) {
-        endTop = end.offset().top;
-        miss = endTop - docTop - fixHeight;
+  (function () {
+    function initToc() {
+      var fix = document.querySelector('.post-toc');
+      if (!fix) {
+        return;
       }
 
-      if (fixTop < docTop) {
-        fix.css({ 'position': 'fixed' });
-        if ((end.length > 0) && (endTop < (docTop + fixHeight))) {
-          fix.css({ top: miss });
-        } else {
-          fix.css({ top: 0 });
+      var end = document.querySelector('.post-comment') || document.querySelector('.site-footer');
+      var fixTop = 0;
+      var fixHeight = 0;
+      var offsetTop = 0;
+      var measured = false;
+      var ticking = false;
+
+      function getScrollTop() {
+        return window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      }
+
+      function measureToc() {
+        fix.style.position = 'absolute';
+        fix.style.top = '';
+        offsetTop = fix.offsetTop;
+        fixHeight = fix.offsetHeight;
+        fixTop = fix.getBoundingClientRect().top + getScrollTop();
+        measured = fixHeight > 0;
+      }
+
+      function resetToc() {
+        fix.style.position = 'absolute';
+        fix.style.top = measured ? (offsetTop + 'px') : '';
+      }
+
+      function updateToc() {
+        ticking = false;
+
+        if (window.getComputedStyle(fix).display === 'none') {
+          resetToc();
+          return;
         }
-      } else {
-        fix.css({ 'position': 'absolute' });
-        fix.css({ top: offsetTop });
-      }
-    })
-  }
-</script>
 
-    <div class="post-content">
+        if (!measured) {
+          measureToc();
+          if (!measured) {
+            return;
+          }
+        }
+
+        var docTop = getScrollTop();
+        var endTop;
+        var miss;
+
+        if (end) {
+          endTop = end.getBoundingClientRect().top + docTop;
+          miss = endTop - docTop - fixHeight;
+        }
+
+        if (fixTop < docTop) {
+          fix.style.position = 'fixed';
+          if (end && endTop < (docTop + fixHeight)) {
+            fix.style.top = miss + 'px';
+          } else {
+            fix.style.top = '0px';
+          }
+        } else {
+          resetToc();
+        }
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateToc);
+        }
+      }
+
+      function onRemeasure() {
+        measured = false;
+        onScroll();
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onRemeasure, { passive: true });
+      window.addEventListener('load', onRemeasure);
+      updateToc();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initToc);
+    } else {
+      initToc();
+    }
+  })();
+</script>
+<style>
+      .post-matrix-cta { margin: 28px 0; }
+      .post-matrix-card {
+        display: block;
+        border: 1px solid #eee;
+        padding: 15px 18px;
+        text-decoration: none !important;
+        transition: border-color .2s ease, background-color .2s ease;
+      }
+      .post-matrix-card:hover { border-color: #2d96bd; background-color: rgba(45, 150, 189, .03); }
+      .post-matrix-card:focus-visible { outline: 2px solid #2d96bd; outline-offset: 3px; }
+      .post-matrix-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 6px; }
+      .post-matrix-badge { font-size: 12px; color: #2d96bd; font-weight: 600; letter-spacing: .3px; }
+      .post-matrix-domain { font-size: 12px; color: #87878d; word-break: break-all; }
+      .post-matrix-title { font-size: 16px; font-weight: 600; color: #161209; line-height: 1.5; }
+      .post-matrix-card:hover .post-matrix-title { color: #2d96bd; }
+      .post-matrix-desc { font-size: 13px; color: #4a4b50; line-height: 1.75; margin-top: 4px; }
+      .dark-theme .post-matrix-card { border-color: #3b3d42; }
+      .dark-theme .post-matrix-badge { color: #58b4d6; }
+      .dark-theme .post-matrix-title { color: #e2e3e8; }
+      .dark-theme .post-matrix-card:hover .post-matrix-title { color: #58b4d6; }
+      .dark-theme .post-matrix-desc { color: #a9a9b3; }
+      .dark-theme .post-matrix-domain { color: #a0a1aa; }
+    </style><div class="post-content">
         
 
         
@@ -197,15 +292,22 @@ if (!doNotTrack) {
 
           
           
-          
-
           <blockquote>
 <p>声明：本文由 AI 辅助创作，经作者核实与修订。</p>
 </blockquote>
 <p>最近 X 上在讨论 Meta 的 Personal Agent 产品 Muse 的留存数据。投资人和科技媒体多有转发，核心论调基本一致：Muse 次日留存高达 73.3%，接近 ChatGPT 的两倍，不过 14 日留存降到 22.5% 被反超。</p>
 <p>在 X 上，小扎和小王的 PR 稿早已铺天盖地。或多或少都在暗示 Muse 已经赢了。算是给这一年多 AI 团队调整，交出的作业。</p>
 <p>我之前做过用户增长方面的算法，有使用 Muse 并且体感良好。看到这种数据曲线，习惯性刨一刨根底，再结合产品设计方面，看看有哪些可取之处。</p>
-<h2 id="公开的数据与源头">公开的数据与源头</h2>
+<aside class="post-matrix-cta" aria-label="相关产品推荐">
+    <a class="post-matrix-card" href="https://vibe-coding-101.kuhung.me/" target="_blank" rel="noopener" data-matrix-surface="post_mid_cta" data-matrix-target="vibe-coding-101">
+        <div class="post-matrix-head">
+            <span class="post-matrix-badge">配套实战指南</span>
+            <span class="post-matrix-domain">vibe-coding-101.kuhung.me &nearr;</span>
+        </div>
+        <div class="post-matrix-title">Vibe Coding 实战课</div>
+        <div class="post-matrix-desc">从 Coding Agent 配置、工具选型到做出第一版上线收费产品，整理为完整实战路径。</div>
+    </a>
+</aside><h2 id="公开的数据与源头">公开的数据与源头</h2>
 <p>这轮讨论的数据源头是 Sensor Tower 的移动应用面板，覆盖 2026 年 9 月、81 个国家、iOS 与 Android 统一口径的新增安装用户。Menlo Ventures 合伙人 Deedy Das 于 10 月 12 日在 X 和 LinkedIn 发布了这张 D1 至 D14 的留存曲线图。</p>
 <p>先看公开流传的这张核心留存走势图：</p>
 <p><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-sizes="auto" data-src="https://r2-img.kuhung.me/2026/11/c1eab23574267c54.webp" alt="Muse、ChatGPT 等应用的 D1 至 D14 留存走势图" class="lazyload"><figcaption class="image-caption">Muse、ChatGPT 等应用的 D1 至 D14 留存走势图</figcaption></figure></p>
@@ -295,8 +397,7 @@ if (!doNotTrack) {
 <p>如果说我来做 Muse 的数据分析，除开单一的留存数据，还应该深挖不同地区、渠道、设备的用户特性，另外高价值指标上，还应该追踪重复任务的完成率，以及目前露出功能的真实使用情况，我相信 Muse 内部也在做这方面的分析和优化。</p>
 <hr>
 <p><a href="/about/">关于作者</a></p>
-
-    </div>
+</div>
 
     <div class="post-copyright">
             
@@ -420,14 +521,17 @@ if (!doNotTrack) {
             margin-top: 28px;
             text-align: left;
         }
+        .dark-theme .footer-inner { border-top-color: #3b3d42; }
+        .dark-theme .footer-col .footer-col-title { color: #e2e3e8; }
+        .dark-theme .footer-col a { color: #a9a9b3; }
+        .dark-theme .footer-col .footer-plain { color: #a0a1aa; }
         @media (max-width: 767px) {
             .footer-inner { padding: 28px 20px 24px; }
             .footer-cols { flex-direction: column; gap: 20px; }
         }
     </style>
     <div class="footer-inner">
-        <div class="footer-cols">
-            <div class="footer-col">
+        <div class="footer-cols"><div class="footer-col">
                 <div class="footer-col-title">产品</div>
                 <a href="/projects/#ai-%e5%b7%a5%e5%85%b7">AI 工具</a><a href="/projects/#%e9%87%8f%e5%8c%96%e4%b8%8e%e9%87%91%e8%9e%8d">量化与金融</a><a href="/projects/#%e9%93%be%e4%b8%8a%e6%95%b0%e6%8d%ae">链上数据</a><a href="/projects/#%e7%9f%a5%e8%af%86%e5%9b%be%e8%b0%b1%e4%b8%8e%e5%8f%af%e8%a7%86%e5%8c%96">知识图谱与可视化</a><a href="/projects/#%e5%aa%92%e4%bd%93%e4%b8%8e%e5%88%9b%e4%bd%9c">媒体与创作</a><a href="/projects/#%e5%ad%a6%e4%b9%a0%e4%b8%8e%e8%b6%a3%e5%91%b3%e5%b7%a5%e5%85%b7">学习与趣味工具</a>
             </div>
@@ -442,13 +546,10 @@ if (!doNotTrack) {
                 <span class="footer-plain"><a href="https://x.com/kuhungio" target="_blank" rel="me noopener">X</a> / <a href="https://github.com/kuhung" target="_blank" rel="me noopener">GitHub</a></span>
                 <span class="footer-plain"><a href="https://www.zhihu.com/people/kuhungio" target="_blank" rel="me noopener">知乎</a> / <a href="https://www.xiaohongshu.com/user/profile/5c963e85000000001000a0a4" target="_blank" rel="me noopener">小红书</a></span>
                 <a href="/images/post/wechat.JPG" target="_blank" rel="noopener">微信公众号</a>
-            </div>
-        </div>
+            </div></div>
         <div class="copyright">
             &copy;
-            <span itemprop="copyrightYear">2016 &ndash; 2026</span>
-            <span class="author" itemprop="copyrightHolder"><a href="https://kuhung.me/">谷粒</a></span>
-            
+            <span itemprop="copyrightYear">2016 &ndash; 2026</span><span class="author" itemprop="copyrightHolder"><a href="https://kuhung.me/">谷粒</a></span>
             &middot; Powered by <a href="https://gohugo.io/" target="_blank" rel="external nofollow">Hugo</a> &amp; <a href="https://github.com/liuzc/leaveit" target="_blank" rel="external nofollow">LeaveIt</a>
         </div>
     </div>
@@ -475,13 +576,14 @@ if (!doNotTrack) {
 
     
      <link href="//cdn.bootcdn.net/ajax/libs/lightgallery/1.10.0/css/lightgallery.min.css" rel="stylesheet">  
-      
-     <script src="/js/vendor_gallery.min.js" async="" ></script>
+     
+     <script src="/js/vendor_gallery.min.27a065d101b30bcad82291d196c3b4ad0769c7d74bb1f876ca9fb0e48d184ba7.js" defer></script>
     
   
 
 
 
+<script defer src="/js/matrix-tracking.js"></script>
 
      </div>
   </body>

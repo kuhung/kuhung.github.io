@@ -55,7 +55,7 @@ if (!doNotTrack) {
     
   
   <link rel="stylesheet" href="/font/iconfont.css">
-  <link rel="stylesheet" href="/css/main.min.3d1203d794d803e6ea942db37a5bd792a3dfe3f594062234c5460c5e472575d5.css">
+  <link rel="stylesheet" href="/css/main.min.ea8d971fe36631eeb1d78cd2bef409b21fdcb79449f3ece31adbdf2dbbf4bd59.css">
 
 
   
@@ -76,16 +76,22 @@ if (!doNotTrack) {
         <nav class="navbar">
     <div class="container">
         <div class="navbar-header header-logo">
-        	<a href="https://kuhung.me/">谷粒 kuhung</a>
+            <a href="https://kuhung.me/">谷粒 kuhung</a>
         </div>
         <div class="menu navbar-right">
                 
                 
+                
                 <a class="menu-item" href="/projects/" title="">产品</a>
+                
+                
                 
                 <a class="menu-item" href="/posts/" title="">文章</a>
                 
+                
+                
                 <a class="menu-item" href="/about/" title="">关于</a>
+                
                 
         </div>
     </div>
@@ -102,11 +108,17 @@ if (!doNotTrack) {
           <div class="menu" id="mobile-menu">
                 
                 
+                
                 <a class="menu-item" href="/projects/" title="">产品</a>
+                
+                
                 
                 <a class="menu-item" href="/posts/" title="">文章</a>
                 
+                
+                
                 <a class="menu-item" href="/about/" title="">关于</a>
+                
                 
         </div>
     </div>
@@ -114,8 +126,7 @@ if (!doNotTrack) {
 
     	 <main class="main">
           <div class="container">
-      		
-<article class="post-warp" itemscope itemtype="http://schema.org/Article">
+      		<article class="post-warp" itemscope itemtype="http://schema.org/Article">
     <header class="post-header">
         <h1 class="post-title" itemprop="name headline">Agent Skills 出来的第10个月，再聊评估几件事</h1>
         <div class="post-meta">
@@ -129,8 +140,6 @@ if (!doNotTrack) {
                         <a href="https://kuhung.me/categories/%E6%8A%80%E6%9C%AF%E7%A0%94%E7%A9%B6/"> 技术研究 </a>
                         
                 </span>
-
-                |
         </div>
     </header>
 
@@ -170,37 +179,123 @@ if (!doNotTrack) {
 </div>
 
 <script type="text/javascript">
-  window.onload = function () {
-    var fix = $('.post-toc');
-    var end = $('.post-comment');
-    var fixTop = fix.offset().top, fixHeight = fix.height();
-    var endTop, miss;
-    var offsetTop = fix[0].offsetTop;
-
-    $(window).scroll(function () {
-      var docTop = Math.max(document.body.scrollTop, document.documentElement.scrollTop);
-
-      if (end.length > 0) {
-        endTop = end.offset().top;
-        miss = endTop - docTop - fixHeight;
+  (function () {
+    function initToc() {
+      var fix = document.querySelector('.post-toc');
+      if (!fix) {
+        return;
       }
 
-      if (fixTop < docTop) {
-        fix.css({ 'position': 'fixed' });
-        if ((end.length > 0) && (endTop < (docTop + fixHeight))) {
-          fix.css({ top: miss });
-        } else {
-          fix.css({ top: 0 });
+      var end = document.querySelector('.post-comment') || document.querySelector('.site-footer');
+      var fixTop = 0;
+      var fixHeight = 0;
+      var offsetTop = 0;
+      var measured = false;
+      var ticking = false;
+
+      function getScrollTop() {
+        return window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      }
+
+      function measureToc() {
+        fix.style.position = 'absolute';
+        fix.style.top = '';
+        offsetTop = fix.offsetTop;
+        fixHeight = fix.offsetHeight;
+        fixTop = fix.getBoundingClientRect().top + getScrollTop();
+        measured = fixHeight > 0;
+      }
+
+      function resetToc() {
+        fix.style.position = 'absolute';
+        fix.style.top = measured ? (offsetTop + 'px') : '';
+      }
+
+      function updateToc() {
+        ticking = false;
+
+        if (window.getComputedStyle(fix).display === 'none') {
+          resetToc();
+          return;
         }
-      } else {
-        fix.css({ 'position': 'absolute' });
-        fix.css({ top: offsetTop });
+
+        if (!measured) {
+          measureToc();
+          if (!measured) {
+            return;
+          }
+        }
+
+        var docTop = getScrollTop();
+        var endTop;
+        var miss;
+
+        if (end) {
+          endTop = end.getBoundingClientRect().top + docTop;
+          miss = endTop - docTop - fixHeight;
+        }
+
+        if (fixTop < docTop) {
+          fix.style.position = 'fixed';
+          if (end && endTop < (docTop + fixHeight)) {
+            fix.style.top = miss + 'px';
+          } else {
+            fix.style.top = '0px';
+          }
+        } else {
+          resetToc();
+        }
       }
-    })
-  }
+
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateToc);
+        }
+      }
+
+      function onRemeasure() {
+        measured = false;
+        onScroll();
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onRemeasure, { passive: true });
+      window.addEventListener('load', onRemeasure);
+      updateToc();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initToc);
+    } else {
+      initToc();
+    }
+  })();
 </script>
-
-    <div class="post-content">
+<style>
+      .post-matrix-cta { margin: 28px 0; }
+      .post-matrix-card {
+        display: block;
+        border: 1px solid #eee;
+        padding: 15px 18px;
+        text-decoration: none !important;
+        transition: border-color .2s ease, background-color .2s ease;
+      }
+      .post-matrix-card:hover { border-color: #2d96bd; background-color: rgba(45, 150, 189, .03); }
+      .post-matrix-card:focus-visible { outline: 2px solid #2d96bd; outline-offset: 3px; }
+      .post-matrix-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 6px; }
+      .post-matrix-badge { font-size: 12px; color: #2d96bd; font-weight: 600; letter-spacing: .3px; }
+      .post-matrix-domain { font-size: 12px; color: #87878d; word-break: break-all; }
+      .post-matrix-title { font-size: 16px; font-weight: 600; color: #161209; line-height: 1.5; }
+      .post-matrix-card:hover .post-matrix-title { color: #2d96bd; }
+      .post-matrix-desc { font-size: 13px; color: #4a4b50; line-height: 1.75; margin-top: 4px; }
+      .dark-theme .post-matrix-card { border-color: #3b3d42; }
+      .dark-theme .post-matrix-badge { color: #58b4d6; }
+      .dark-theme .post-matrix-title { color: #e2e3e8; }
+      .dark-theme .post-matrix-card:hover .post-matrix-title { color: #58b4d6; }
+      .dark-theme .post-matrix-desc { color: #a9a9b3; }
+      .dark-theme .post-matrix-domain { color: #a0a1aa; }
+    </style><div class="post-content">
         
 
         
@@ -214,8 +309,6 @@ if (!doNotTrack) {
 
           
           
-          
-
           <p>Agent 早期没有 skills 这个概念，只有 rules，一条全局性的系统提示词，出现在 Cursor 里。从单文件规则到多文件匹配，形态一直在变。到底什么叫好？这是一个很自然的疑问。</p>
 <p>笔者最近做产品 SEO 优化，涉及若干 SEO 相关 skills 的评估，遇到不少麻烦。description 重叠导致触发不稳定；模型把过程证据外推成最终结果；缺数据时猜测性补全；模型自评无法证明任务真的完成。大模型固有的幻觉问题推着你去想：怎么才算「评估到位了」。</p>
 <p>Agent eval 学术界做得够多了，测试、归因、基准集，不缺综述。本文不打算搞成学术文章，更多从个人用 skills 的经验出发，聊聊怎么看待评估这件事。</p>
@@ -234,7 +327,16 @@ if (!doNotTrack) {
 <p>大公司内有动力把员工经验沉淀为 skills。资深人员把经验总结下来，交给新手执行。过去组织规范化的动作是梳理 SOP 文档，现在变成总结 skills。</p>
 <p>对于资深人来说，过去写文档，文档上留我的名字，是增强影响力的方式。现在 skills 交出去，很少有人在意谁写的。工作交出去，HC 也就交出去了。其中的劳资关系很微妙。</p>
 <p>文档的阅读对象也从 Junior 变成了 Agent，Junior 的职业发展更难，少有公司还愿意培养初级员工。</p>
-<h2 id="评估的实用主义">评估的实用主义</h2>
+<aside class="post-matrix-cta" aria-label="相关产品推荐">
+    <a class="post-matrix-card" href="https://vibe-coding-101.kuhung.me/" target="_blank" rel="noopener" data-matrix-surface="post_mid_cta" data-matrix-target="vibe-coding-101">
+        <div class="post-matrix-head">
+            <span class="post-matrix-badge">配套实战指南</span>
+            <span class="post-matrix-domain">vibe-coding-101.kuhung.me &nearr;</span>
+        </div>
+        <div class="post-matrix-title">Vibe Coding 实战课</div>
+        <div class="post-matrix-desc">从 Coding Agent 配置、工具选型到做出第一版上线收费产品，整理为完整实战路径。</div>
+    </a>
+</aside><h2 id="评估的实用主义">评估的实用主义</h2>
 <p>Skills 是给 Agent 读的 SOP。既然是 SOP，预期就是：重复相同步骤，达到一样的结果。换人或换 Agent，效果不变。</p>
 <p>那怎么验证这一点？一搜 skills eval，出来的全是数据驱动、AB 测试、增益模型。没错，但太专业了。非工程背景的人做不到，对单个小 skill 做了也未必有意义。这些方法都在回答同一个问题：<strong>加上 skills，达到预期目的了吗？</strong></p>
 <p>大厂里做严密分析不奇怪。过去做产品也是这个思路：要评判效果，就做消融实验，分流开 AB。但 skills 和产品策略不太一样。产品策略的验证需要大量数据，得出来的仍然只是置信数据，不代表 A 一定优于 B（置信不代表对）。</p>
@@ -397,8 +499,7 @@ if (!doNotTrack) {
 </ul>
 <hr>
 <p><a href="/about/">关于作者</a></p>
-
-    </div>
+</div>
 
     <div class="post-copyright">
             
@@ -519,14 +620,17 @@ if (!doNotTrack) {
             margin-top: 28px;
             text-align: left;
         }
+        .dark-theme .footer-inner { border-top-color: #3b3d42; }
+        .dark-theme .footer-col .footer-col-title { color: #e2e3e8; }
+        .dark-theme .footer-col a { color: #a9a9b3; }
+        .dark-theme .footer-col .footer-plain { color: #a0a1aa; }
         @media (max-width: 767px) {
             .footer-inner { padding: 28px 20px 24px; }
             .footer-cols { flex-direction: column; gap: 20px; }
         }
     </style>
     <div class="footer-inner">
-        <div class="footer-cols">
-            <div class="footer-col">
+        <div class="footer-cols"><div class="footer-col">
                 <div class="footer-col-title">产品</div>
                 <a href="/projects/#ai-%e5%b7%a5%e5%85%b7">AI 工具</a><a href="/projects/#%e9%87%8f%e5%8c%96%e4%b8%8e%e9%87%91%e8%9e%8d">量化与金融</a><a href="/projects/#%e9%93%be%e4%b8%8a%e6%95%b0%e6%8d%ae">链上数据</a><a href="/projects/#%e7%9f%a5%e8%af%86%e5%9b%be%e8%b0%b1%e4%b8%8e%e5%8f%af%e8%a7%86%e5%8c%96">知识图谱与可视化</a><a href="/projects/#%e5%aa%92%e4%bd%93%e4%b8%8e%e5%88%9b%e4%bd%9c">媒体与创作</a><a href="/projects/#%e5%ad%a6%e4%b9%a0%e4%b8%8e%e8%b6%a3%e5%91%b3%e5%b7%a5%e5%85%b7">学习与趣味工具</a>
             </div>
@@ -541,13 +645,10 @@ if (!doNotTrack) {
                 <span class="footer-plain"><a href="https://x.com/kuhungio" target="_blank" rel="me noopener">X</a> / <a href="https://github.com/kuhung" target="_blank" rel="me noopener">GitHub</a></span>
                 <span class="footer-plain"><a href="https://www.zhihu.com/people/kuhungio" target="_blank" rel="me noopener">知乎</a> / <a href="https://www.xiaohongshu.com/user/profile/5c963e85000000001000a0a4" target="_blank" rel="me noopener">小红书</a></span>
                 <a href="/images/post/wechat.JPG" target="_blank" rel="noopener">微信公众号</a>
-            </div>
-        </div>
+            </div></div>
         <div class="copyright">
             &copy;
-            <span itemprop="copyrightYear">2016 &ndash; 2026</span>
-            <span class="author" itemprop="copyrightHolder"><a href="https://kuhung.me/">谷粒</a></span>
-            
+            <span itemprop="copyrightYear">2016 &ndash; 2026</span><span class="author" itemprop="copyrightHolder"><a href="https://kuhung.me/">谷粒</a></span>
             &middot; Powered by <a href="https://gohugo.io/" target="_blank" rel="external nofollow">Hugo</a> &amp; <a href="https://github.com/liuzc/leaveit" target="_blank" rel="external nofollow">LeaveIt</a>
         </div>
     </div>
@@ -574,12 +675,13 @@ if (!doNotTrack) {
 
     
     
-    <script src="/js/vendor_no_gallery.min.js" async=""></script>
+    <script src="/js/vendor_no_gallery.min.44481caebbc037838caa6db2424984fabe9e33286387c294df0edf8270ef89e3.js" defer></script>
     
   
 
 
 
+<script defer src="/js/matrix-tracking.js"></script>
 
      </div>
   </body>

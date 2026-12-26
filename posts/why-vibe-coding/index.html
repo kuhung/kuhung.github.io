@@ -55,7 +55,7 @@ if (!doNotTrack) {
     
   
   <link rel="stylesheet" href="/font/iconfont.css">
-  <link rel="stylesheet" href="/css/main.min.3d1203d794d803e6ea942db37a5bd792a3dfe3f594062234c5460c5e472575d5.css">
+  <link rel="stylesheet" href="/css/main.min.ea8d971fe36631eeb1d78cd2bef409b21fdcb79449f3ece31adbdf2dbbf4bd59.css">
 
 
   
@@ -76,16 +76,22 @@ if (!doNotTrack) {
         <nav class="navbar">
     <div class="container">
         <div class="navbar-header header-logo">
-        	<a href="https://kuhung.me/">谷粒 kuhung</a>
+            <a href="https://kuhung.me/">谷粒 kuhung</a>
         </div>
         <div class="menu navbar-right">
                 
                 
+                
                 <a class="menu-item" href="/projects/" title="">产品</a>
+                
+                
                 
                 <a class="menu-item" href="/posts/" title="">文章</a>
                 
+                
+                
                 <a class="menu-item" href="/about/" title="">关于</a>
+                
                 
         </div>
     </div>
@@ -102,11 +108,17 @@ if (!doNotTrack) {
           <div class="menu" id="mobile-menu">
                 
                 
+                
                 <a class="menu-item" href="/projects/" title="">产品</a>
+                
+                
                 
                 <a class="menu-item" href="/posts/" title="">文章</a>
                 
+                
+                
                 <a class="menu-item" href="/about/" title="">关于</a>
+                
                 
         </div>
     </div>
@@ -114,8 +126,7 @@ if (!doNotTrack) {
 
     	 <main class="main">
           <div class="container">
-      		
-<article class="post-warp" itemscope itemtype="http://schema.org/Article">
+      		<article class="post-warp" itemscope itemtype="http://schema.org/Article">
     <header class="post-header">
         <h1 class="post-title" itemprop="name headline">Vibe Coding 一年半：我为什么做，以及怎么做</h1>
         <div class="post-meta">
@@ -129,8 +140,6 @@ if (!doNotTrack) {
                         <a href="https://kuhung.me/categories/%E7%BB%8F%E9%AA%8C%E5%88%86%E4%BA%AB/"> 经验分享 </a>
                         
                 </span>
-
-                |
         </div>
     </header>
 
@@ -164,37 +173,123 @@ if (!doNotTrack) {
 </div>
 
 <script type="text/javascript">
-  window.onload = function () {
-    var fix = $('.post-toc');
-    var end = $('.post-comment');
-    var fixTop = fix.offset().top, fixHeight = fix.height();
-    var endTop, miss;
-    var offsetTop = fix[0].offsetTop;
-
-    $(window).scroll(function () {
-      var docTop = Math.max(document.body.scrollTop, document.documentElement.scrollTop);
-
-      if (end.length > 0) {
-        endTop = end.offset().top;
-        miss = endTop - docTop - fixHeight;
+  (function () {
+    function initToc() {
+      var fix = document.querySelector('.post-toc');
+      if (!fix) {
+        return;
       }
 
-      if (fixTop < docTop) {
-        fix.css({ 'position': 'fixed' });
-        if ((end.length > 0) && (endTop < (docTop + fixHeight))) {
-          fix.css({ top: miss });
-        } else {
-          fix.css({ top: 0 });
+      var end = document.querySelector('.post-comment') || document.querySelector('.site-footer');
+      var fixTop = 0;
+      var fixHeight = 0;
+      var offsetTop = 0;
+      var measured = false;
+      var ticking = false;
+
+      function getScrollTop() {
+        return window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      }
+
+      function measureToc() {
+        fix.style.position = 'absolute';
+        fix.style.top = '';
+        offsetTop = fix.offsetTop;
+        fixHeight = fix.offsetHeight;
+        fixTop = fix.getBoundingClientRect().top + getScrollTop();
+        measured = fixHeight > 0;
+      }
+
+      function resetToc() {
+        fix.style.position = 'absolute';
+        fix.style.top = measured ? (offsetTop + 'px') : '';
+      }
+
+      function updateToc() {
+        ticking = false;
+
+        if (window.getComputedStyle(fix).display === 'none') {
+          resetToc();
+          return;
         }
-      } else {
-        fix.css({ 'position': 'absolute' });
-        fix.css({ top: offsetTop });
+
+        if (!measured) {
+          measureToc();
+          if (!measured) {
+            return;
+          }
+        }
+
+        var docTop = getScrollTop();
+        var endTop;
+        var miss;
+
+        if (end) {
+          endTop = end.getBoundingClientRect().top + docTop;
+          miss = endTop - docTop - fixHeight;
+        }
+
+        if (fixTop < docTop) {
+          fix.style.position = 'fixed';
+          if (end && endTop < (docTop + fixHeight)) {
+            fix.style.top = miss + 'px';
+          } else {
+            fix.style.top = '0px';
+          }
+        } else {
+          resetToc();
+        }
       }
-    })
-  }
+
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateToc);
+        }
+      }
+
+      function onRemeasure() {
+        measured = false;
+        onScroll();
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onRemeasure, { passive: true });
+      window.addEventListener('load', onRemeasure);
+      updateToc();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initToc);
+    } else {
+      initToc();
+    }
+  })();
 </script>
-
-    <div class="post-content">
+<style>
+      .post-matrix-cta { margin: 28px 0; }
+      .post-matrix-card {
+        display: block;
+        border: 1px solid #eee;
+        padding: 15px 18px;
+        text-decoration: none !important;
+        transition: border-color .2s ease, background-color .2s ease;
+      }
+      .post-matrix-card:hover { border-color: #2d96bd; background-color: rgba(45, 150, 189, .03); }
+      .post-matrix-card:focus-visible { outline: 2px solid #2d96bd; outline-offset: 3px; }
+      .post-matrix-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 6px; }
+      .post-matrix-badge { font-size: 12px; color: #2d96bd; font-weight: 600; letter-spacing: .3px; }
+      .post-matrix-domain { font-size: 12px; color: #87878d; word-break: break-all; }
+      .post-matrix-title { font-size: 16px; font-weight: 600; color: #161209; line-height: 1.5; }
+      .post-matrix-card:hover .post-matrix-title { color: #2d96bd; }
+      .post-matrix-desc { font-size: 13px; color: #4a4b50; line-height: 1.75; margin-top: 4px; }
+      .dark-theme .post-matrix-card { border-color: #3b3d42; }
+      .dark-theme .post-matrix-badge { color: #58b4d6; }
+      .dark-theme .post-matrix-title { color: #e2e3e8; }
+      .dark-theme .post-matrix-card:hover .post-matrix-title { color: #58b4d6; }
+      .dark-theme .post-matrix-desc { color: #a9a9b3; }
+      .dark-theme .post-matrix-domain { color: #a0a1aa; }
+    </style><div class="post-content">
         
 
         
@@ -208,8 +303,6 @@ if (!doNotTrack) {
 
           
           
-          
-
           <h2 id="为什么要-vibe-coding">为什么要 Vibe Coding</h2>
 <p>大概一年半前我离职的时候，Vibe Coding 刚有苗头。那会儿做应用主要用 Cursor，公司内部用的还是微软 Copilot 那一套。到了 2025 年 3 到 5 月，Manus 爆火，Claude 这些模型的能力又上了一个台阶，身边不少写代码的朋友开始担心，自己的职业是不是走到头了。</p>
 <p>我当时的判断是，程序员很可能会变成第二个土木，到今天我还是这么看。我给朋友们的建议是多做产品，多接触真实的商业世界，把出卖时间换成出卖可以复制的产品。Vibe Coding 正好让这件事变得可行：一个人就能把一个软件从想法做到上线。</p>
@@ -221,7 +314,16 @@ if (!doNotTrack) {
 <p>今天「要不要 Vibe Coding」已经不用讨论了，大家都在用。但和大模型打交道久了就会发现，它智力很高，输出却不稳定，你没法指望它每次都按你的想法、按你团队的习惯交付。记忆、上下文、Skills 这些手段能让它更贴近你，可总还会有大大小小的毛病。</p>
 <p>有人说 AI 迭代这么快，等一等就好了。我的看法是，不能只等着对方升级。了解它的边界，设计一些办法去引导它，这些办法我叫它「工程」。就算以后被新工具替代，你也攒下了经验，更懂这套系统，遇到问题解决得更快。</p>
 <p>我草稿箱里有一篇 2025 年写的「用 Cursor 怎么做好 Vibe Coding」，现在回头看，里面很多观点仍然成立。工具换了好几轮，方法留了下来，这也是我想把这些做法写出来的原因。</p>
-<h2 id="我是怎么做的">我是怎么做的</h2>
+<aside class="post-matrix-cta" aria-label="相关产品推荐">
+    <a class="post-matrix-card" href="https://vibe-coding-101.kuhung.me/" target="_blank" rel="noopener" data-matrix-surface="post_mid_cta" data-matrix-target="vibe-coding-101">
+        <div class="post-matrix-head">
+            <span class="post-matrix-badge">配套实战指南</span>
+            <span class="post-matrix-domain">vibe-coding-101.kuhung.me &nearr;</span>
+        </div>
+        <div class="post-matrix-title">Vibe Coding 实战课</div>
+        <div class="post-matrix-desc">从 Coding Agent 配置、工具选型到做出第一版上线收费产品，整理为完整实战路径。</div>
+    </a>
+</aside><h2 id="我是怎么做的">我是怎么做的</h2>
 <p>下面是过去一年多，特别是最近半年高强度用 AI 写代码之后，我自己的做法。我把读者当成刚入职的新人来讲。</p>
 <h3 id="工具">工具</h3>
 <p>国内国外都有各自的第一梯队、第二梯队产品，挑一个顺手的就行。</p>
@@ -261,8 +363,7 @@ if (!doNotTrack) {
 <p>如果你是零基础，想从第一个页面开始一步步做，可以看我整理的入门版：<a href="https://vibe-coding-101.kuhung.me/tips/what-is-vibe-coding">Vibe Coding 是什么意思？氛围编程能做到什么、要自己做什么</a>。</p>
 <hr>
 <p><a href="/about/">关于作者</a></p>
-
-    </div>
+</div>
 
     <div class="post-copyright">
             
@@ -380,14 +481,17 @@ if (!doNotTrack) {
             margin-top: 28px;
             text-align: left;
         }
+        .dark-theme .footer-inner { border-top-color: #3b3d42; }
+        .dark-theme .footer-col .footer-col-title { color: #e2e3e8; }
+        .dark-theme .footer-col a { color: #a9a9b3; }
+        .dark-theme .footer-col .footer-plain { color: #a0a1aa; }
         @media (max-width: 767px) {
             .footer-inner { padding: 28px 20px 24px; }
             .footer-cols { flex-direction: column; gap: 20px; }
         }
     </style>
     <div class="footer-inner">
-        <div class="footer-cols">
-            <div class="footer-col">
+        <div class="footer-cols"><div class="footer-col">
                 <div class="footer-col-title">产品</div>
                 <a href="/projects/#ai-%e5%b7%a5%e5%85%b7">AI 工具</a><a href="/projects/#%e9%87%8f%e5%8c%96%e4%b8%8e%e9%87%91%e8%9e%8d">量化与金融</a><a href="/projects/#%e9%93%be%e4%b8%8a%e6%95%b0%e6%8d%ae">链上数据</a><a href="/projects/#%e7%9f%a5%e8%af%86%e5%9b%be%e8%b0%b1%e4%b8%8e%e5%8f%af%e8%a7%86%e5%8c%96">知识图谱与可视化</a><a href="/projects/#%e5%aa%92%e4%bd%93%e4%b8%8e%e5%88%9b%e4%bd%9c">媒体与创作</a><a href="/projects/#%e5%ad%a6%e4%b9%a0%e4%b8%8e%e8%b6%a3%e5%91%b3%e5%b7%a5%e5%85%b7">学习与趣味工具</a>
             </div>
@@ -402,13 +506,10 @@ if (!doNotTrack) {
                 <span class="footer-plain"><a href="https://x.com/kuhungio" target="_blank" rel="me noopener">X</a> / <a href="https://github.com/kuhung" target="_blank" rel="me noopener">GitHub</a></span>
                 <span class="footer-plain"><a href="https://www.zhihu.com/people/kuhungio" target="_blank" rel="me noopener">知乎</a> / <a href="https://www.xiaohongshu.com/user/profile/5c963e85000000001000a0a4" target="_blank" rel="me noopener">小红书</a></span>
                 <a href="/images/post/wechat.JPG" target="_blank" rel="noopener">微信公众号</a>
-            </div>
-        </div>
+            </div></div>
         <div class="copyright">
             &copy;
-            <span itemprop="copyrightYear">2016 &ndash; 2026</span>
-            <span class="author" itemprop="copyrightHolder"><a href="https://kuhung.me/">谷粒</a></span>
-            
+            <span itemprop="copyrightYear">2016 &ndash; 2026</span><span class="author" itemprop="copyrightHolder"><a href="https://kuhung.me/">谷粒</a></span>
             &middot; Powered by <a href="https://gohugo.io/" target="_blank" rel="external nofollow">Hugo</a> &amp; <a href="https://github.com/liuzc/leaveit" target="_blank" rel="external nofollow">LeaveIt</a>
         </div>
     </div>
@@ -435,12 +536,13 @@ if (!doNotTrack) {
 
     
     
-    <script src="/js/vendor_no_gallery.min.js" async=""></script>
+    <script src="/js/vendor_no_gallery.min.44481caebbc037838caa6db2424984fabe9e33286387c294df0edf8270ef89e3.js" defer></script>
     
   
 
 
 
+<script defer src="/js/matrix-tracking.js"></script>
 
      </div>
   </body>

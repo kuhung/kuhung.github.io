@@ -53,7 +53,7 @@ if (!doNotTrack) {
     
   
   <link rel="stylesheet" href="/font/iconfont.css">
-  <link rel="stylesheet" href="/css/main.min.3d1203d794d803e6ea942db37a5bd792a3dfe3f594062234c5460c5e472575d5.css">
+  <link rel="stylesheet" href="/css/main.min.ea8d971fe36631eeb1d78cd2bef409b21fdcb79449f3ece31adbdf2dbbf4bd59.css">
 
 
   
@@ -74,16 +74,22 @@ if (!doNotTrack) {
         <nav class="navbar">
     <div class="container">
         <div class="navbar-header header-logo">
-        	<a href="https://kuhung.me/">谷粒 kuhung</a>
+            <a href="https://kuhung.me/">谷粒 kuhung</a>
         </div>
         <div class="menu navbar-right">
                 
                 
+                
                 <a class="menu-item" href="/projects/" title="">产品</a>
+                
+                
                 
                 <a class="menu-item" href="/posts/" title="">文章</a>
                 
+                
+                
                 <a class="menu-item" href="/about/" title="">关于</a>
+                
                 
         </div>
     </div>
@@ -100,11 +106,17 @@ if (!doNotTrack) {
           <div class="menu" id="mobile-menu">
                 
                 
+                
                 <a class="menu-item" href="/projects/" title="">产品</a>
+                
+                
                 
                 <a class="menu-item" href="/posts/" title="">文章</a>
                 
+                
+                
                 <a class="menu-item" href="/about/" title="">关于</a>
+                
                 
         </div>
     </div>
@@ -153,6 +165,14 @@ if (!doNotTrack) {
         display: block; margin-top: auto; padding-top: 10px; overflow: hidden; color: #2d96bd; font-size: 12px; line-height: 1.6; text-overflow: ellipsis; white-space: nowrap;
     }
     .projects-index .post-content > hr { margin-top: 44px; border-color: #eee; }
+    .dark-theme .projects-index .post-content > h1 + p,
+    .dark-theme .project-description,
+    .dark-theme .project-sections a { color: #a9a9b3; }
+    .dark-theme .project-sections a,
+    .dark-theme .project-card { border-color: #3b3d42; }
+    .dark-theme .project-name,
+    .dark-theme .project-sections a:hover { color: #e2e3e8; }
+    .dark-theme .project-domain { color: #58b4d6; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     @media (max-width: 767px) {
         .projects-index .post-content > h1 { font-size: 23px; }
@@ -165,59 +185,59 @@ if (!doNotTrack) {
     <div class="post-content">
         <h1 id="项目-projects">项目 (Projects)</h1>
 <p>这里整理了我过去做过的一些项目，按 AI 工具、量化与金融、链上数据、知识图谱与可视化、媒体与创作、学习与趣味工具六个主题分类。比较模型服务、做量化研究、查链上数据、处理音视频或者学日语时，都可以从对应主题里找。</p>
-<nav class="project-sections" aria-label="产品分类"><a href="#ai-工具">AI 工具 <span>4</span></a><a href="#量化与金融">量化与金融 <span>4</span></a><a href="#链上数据">链上数据 <span>3</span></a><a href="#知识图谱与可视化">知识图谱与可视化 <span>4</span></a><a href="#媒体与创作">媒体与创作 <span>6</span></a><a href="#学习与趣味工具">学习与趣味工具 <span>9</span></a></nav><h2 id="ai-工具">AI 工具</h2>
+<nav class="project-sections" aria-label="产品分类"><a href="#ai-工具">AI 工具 <span>11</span></a><a href="#量化与金融">量化与金融 <span>4</span></a><a href="#链上数据">链上数据 <span>3</span></a><a href="#知识图谱与可视化">知识图谱与可视化 <span>3</span></a><a href="#媒体与创作">媒体与创作 <span>5</span></a><a href="#学习与趣味工具">学习与趣味工具 <span>10</span></a></nav><h2 id="ai-工具">AI 工具</h2>
 <ul>
-<li><a class="project-card" href="https://www.pagegrok.org"><span class="project-name">PageGrok：浏览器 AI 总结侧边栏</span><span class="project-description">装完就能用，无需注册与 API Key。在侧边栏一键总结长文、框选重点提问，不离开网页直接问懂它。</span><span class="project-domain">www.pagegrok.org <span aria-hidden="true">↗</span></span></a></li>
-<li><a class="project-card" href="https://benchmark-for-llm.kuhung.me"><span class="project-name">LLM Benchmark：大模型推理测速工具</span><span class="project-description">像测网速一样测大模型速度。一键对比各大本地与云端模型服务的首字延迟、生成吞吐与高并发表现。</span><span class="project-domain">benchmark-for-llm.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
-<li><a class="project-card" href="https://www.traktoken.com/"><span class="project-name">TrakToken：大模型 API 价格与性价比对比</span><span class="project-description">每天追踪 60+ 厂商、近 700 个模型的输入输出价格与性价比。按你的真实用量算月费，选型不花冤枉钱。</span><span class="project-domain">www.traktoken.com <span aria-hidden="true">↗</span></span></a></li>
-<li><a class="project-card" href="https://visits.kuhung.me"><span class="project-name">Visits：Vercel 流量监控 iOS App</span><span class="project-description">在 iPhone 上随时随地查看所有 Vercel 项目的访问量走势。一眼锁定涨得最快的产品，支持深度下钻。</span><span class="project-domain">visits.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
-<li><a class="project-card" href="https://baku.kuhung.me/"><span class="project-name">静貘 · Baku：X 评论区与时间线水帖过滤扩展</span><span class="project-description">在 X（Twitter）网页端隐藏评论区与时间线里的 AI 模板回复和推广引流帖，支持单条放行、本机黑白名单与开源自建服务。</span><span class="project-domain">baku.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
-<li><a class="project-card" href="https://pi.kuhung.me/"><span class="project-name">Pi Agent 中文指南：拆开 Pi，看懂 Agent Harness</span><span class="project-description">面向中文开发者的 Pi Agent 与 Agent Harness 实战指南，拆解核心架构、配置方案与常用扩展选型。</span><span class="project-domain">pi.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
-<li><a class="project-card" href="https://skills.kuhung.me/"><span class="project-name">谷粒粒 AI Skills 精选：给 AI 装上即用技能包</span><span class="project-description">按写作、调研、开发等常见场景精选可安装的 AI Skills 与组合口令，并每周更新热门技能榜单。</span><span class="project-domain">skills.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
-<li><a class="project-card" href="https://synthetic.kuhung.me/"><span class="project-name">Would They Buy：AI 产品概念测试与市场调研</span><span class="project-description">输入产品想法与定价，按真实人口结构抽样 100 位 AI 顾客，30 秒看清购买意愿分布与主要劝退顾虑。</span><span class="project-domain">synthetic.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
-<li><a class="project-card" href="https://jev.kuhung.me/"><span class="project-name">深入解读 Jev：单步决策模型架构与工程实测</span><span class="project-description">拆解非自回归单步决策模型（TypeSafe Jev）的 RLCD 概率校准原理、Qwen 基座对照、20 行本地复现与万次压测边界。</span><span class="project-domain">jev.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
-<li><a class="project-card" href="https://askjev.kuhung.me/"><span class="project-name">Ask Jev（问问 Jev）：专治纠结的复古微决策管家</span><span class="project-description">基于单步决策模型打造的生活微决策工具，输入买不买、去不去或中午吃什么，直接给出干脆裁决。</span><span class="project-domain">askjev.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
-<li><a class="project-card" href="https://github.com/kuhung/agy-menubar"><span class="project-name">AGY Menubar：macOS 菜单栏上下文与压缩预警</span><span class="project-description">在 macOS 菜单栏以只读方式实时监控 Google Antigravity 与 OpenAI Codex 会话的上下文占用、缓存命中率与距自动压缩剩余空间，支持多会话切换与分级预警。</span><span class="project-domain">github.com/kuhung/agy-menubar <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://www.pagegrok.org" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">PageGrok：浏览器 AI 总结侧边栏</span><span class="project-description">装完就能用，无需注册与 API Key。在侧边栏一键总结长文、框选重点提问，不离开网页直接问懂它。</span><span class="project-domain">www.pagegrok.org <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://benchmark-for-llm.kuhung.me" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">LLM Benchmark：大模型推理测速工具</span><span class="project-description">像测网速一样测大模型速度。一键对比各大本地与云端模型服务的首字延迟、生成吞吐与高并发表现。</span><span class="project-domain">benchmark-for-llm.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://www.traktoken.com/" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">TrakToken：大模型 API 价格与性价比对比</span><span class="project-description">每天追踪 60+ 厂商、近 700 个模型的输入输出价格与性价比。按你的真实用量算月费，选型不花冤枉钱。</span><span class="project-domain">www.traktoken.com <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://visits.kuhung.me" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">Visits：Vercel 流量监控 iOS App</span><span class="project-description">在 iPhone 上随时随地查看所有 Vercel 项目的访问量走势。一眼锁定涨得最快的产品，支持深度下钻。</span><span class="project-domain">visits.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://baku.kuhung.me/" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">静貘 · Baku：X 评论区与时间线水帖过滤扩展</span><span class="project-description">在 X（Twitter）网页端隐藏评论区与时间线里的 AI 模板回复和推广引流帖，支持单条放行、本机黑白名单与开源自建服务。</span><span class="project-domain">baku.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://pi.kuhung.me/" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">Pi Agent 中文指南：拆开 Pi，看懂 Agent Harness</span><span class="project-description">面向中文开发者的 Pi Agent 与 Agent Harness 实战指南，拆解核心架构、配置方案与常用扩展选型。</span><span class="project-domain">pi.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://skills.kuhung.me/" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">谷粒粒 AI Skills 精选：给 AI 装上即用技能包</span><span class="project-description">按写作、调研、开发等常见场景精选可安装的 AI Skills 与组合口令，并每周更新热门技能榜单。</span><span class="project-domain">skills.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://synthetic.kuhung.me/" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">Would They Buy：AI 产品概念测试与市场调研</span><span class="project-description">输入产品想法与定价，按真实人口结构抽样 100 位 AI 顾客，30 秒看清购买意愿分布与主要劝退顾虑。</span><span class="project-domain">synthetic.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://jev.kuhung.me/" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">深入解读 Jev：单步决策模型架构与工程实测</span><span class="project-description">拆解非自回归单步决策模型（TypeSafe Jev）的 RLCD 概率校准原理、Qwen 基座对照、20 行本地复现与万次压测边界。</span><span class="project-domain">jev.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://askjev.kuhung.me/" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">Ask Jev（问问 Jev）：专治纠结的复古微决策管家</span><span class="project-description">基于单步决策模型打造的生活微决策工具，输入买不买、去不去或中午吃什么，直接给出干脆裁决。</span><span class="project-domain">askjev.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://github.com/kuhung/agy-menubar" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">AGY Menubar：macOS 菜单栏上下文与压缩预警</span><span class="project-description">在 macOS 菜单栏以只读方式实时监控 Google Antigravity 与 OpenAI Codex 会话的上下文占用、缓存命中率与距自动压缩剩余空间，支持多会话切换与分级预警。</span><span class="project-domain">github.com/kuhung/agy-menubar <span aria-hidden="true">↗</span></span></a></li>
 </ul>
 <h2 id="量化与金融">量化与金融</h2>
 <ul>
-<li><a class="project-card" href="https://www.quantfull.com"><span class="project-name">仓满量化：系统化量化投研知识库</span><span class="project-description">从经典因子剖析到成熟策略回测。深度拆解《101 个量化因子》与《151 个交易策略》，带你构建可落地的量化投研体系。</span><span class="project-domain">www.quantfull.com <span aria-hidden="true">↗</span></span></a></li>
-<li><a class="project-card" href="https://www.quantfull.com/learn/factor-research"><span class="project-name">Alpha-Online：量化因子与实操研究</span><span class="project-description">量化策略实操落地指南。从行情数据清洗、因子构建到策略回测，手把手跑通属于你自己的端到端量化流水线。</span><span class="project-domain">www.quantfull.com/learn/factor-research <span aria-hidden="true">↗</span></span></a></li>
-<li><a class="project-card" href="https://v.quantfull.com"><span class="project-name">Alpha101 因子三维图谱</span><span class="project-description">告别枯燥的公式和表格。把 101 个经典因子的数学关系映射为可旋转缩放的三维空间图谱，一眼看懂结构。</span><span class="project-domain">v.quantfull.com <span aria-hidden="true">↗</span></span></a></li>
-<li><a class="project-card" href="https://k.quantfull.com/"><span class="project-name">K Online：K 线走势量化预测</span><span class="project-description">每日自动跟踪 A 股指数与加密货币行情，基于量化模型输出预测曲线，并开放历史走势与命中表现对照。</span><span class="project-domain">k.quantfull.com <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://www.quantfull.com" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">仓满量化：系统化量化投研知识库</span><span class="project-description">从经典因子剖析到成熟策略回测。深度拆解《101 个量化因子》与《151 个交易策略》，带你构建可落地的量化投研体系。</span><span class="project-domain">www.quantfull.com <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://www.quantfull.com/learn/factor-research" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">Alpha-Online：量化因子与实操研究</span><span class="project-description">量化策略实操落地指南。从行情数据清洗、因子构建到策略回测，手把手跑通属于你自己的端到端量化流水线。</span><span class="project-domain">www.quantfull.com/learn/factor-research <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://v.quantfull.com" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">Alpha101 因子三维图谱</span><span class="project-description">告别枯燥的公式和表格。把 101 个经典因子的数学关系映射为可旋转缩放的三维空间图谱，一眼看懂结构。</span><span class="project-domain">v.quantfull.com <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://k.quantfull.com/" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">K Online：K 线走势量化预测</span><span class="project-description">每日自动跟踪 A 股指数与加密货币行情，基于量化模型输出预测曲线，并开放历史走势与命中表现对照。</span><span class="project-domain">k.quantfull.com <span aria-hidden="true">↗</span></span></a></li>
 </ul>
 <h2 id="链上数据">链上数据</h2>
 <ul>
-<li><a class="project-card" href="https://www.leeonchain.com/"><span class="project-name">LeeOnChain：链上异动与聪明钱监控</span><span class="project-description">一站式追踪聪明钱动向与大额异动，聚合风险地址识别与钱包监控，洞察链上真实资金流。</span><span class="project-domain">www.leeonchain.com <span aria-hidden="true">↗</span></span></a></li>
-<li><a class="project-card" href="https://usdt-wallet-deeplook.vercel.app"><span class="project-name">USDT DeepLook：TRON 链上资金穿透追踪</span><span class="project-description">输入 TRON-USDT 地址，秒级穿透资金链路、关联地址与风险信号。专为排查资金真实去向设计。</span><span class="project-domain">usdt-wallet-deeplook.vercel.app <span aria-hidden="true">↗</span></span></a></li>
-<li><a class="project-card" href="/posts/data-mining-onchain/"><span class="project-name">链上数据分析实战教程</span><span class="project-description">零基础上手链上分析。从接口调用、钱包追踪到 DEX 资金异动排查，手把手带你跑通真实案例。</span><span class="project-domain">kuhung.me <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://www.leeonchain.com/" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">LeeOnChain：链上异动与聪明钱监控</span><span class="project-description">一站式追踪聪明钱动向与大额异动，聚合风险地址识别与钱包监控，洞察链上真实资金流。</span><span class="project-domain">www.leeonchain.com <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://usdt-wallet-deeplook.vercel.app" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">USDT DeepLook：TRON 链上资金穿透追踪</span><span class="project-description">输入 TRON-USDT 地址，秒级穿透资金链路、关联地址与风险信号。专为排查资金真实去向设计。</span><span class="project-domain">usdt-wallet-deeplook.vercel.app <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="/posts/data-mining-onchain/" data-matrix-surface="projects_internal"><span class="project-name">链上数据分析实战教程</span><span class="project-description">零基础上手链上分析。从接口调用、钱包追踪到 DEX 资金异动排查，手把手带你跑通真实案例。</span><span class="project-domain">kuhung.me <span aria-hidden="true">→</span></span></a></li>
 </ul>
 <h2 id="知识图谱与可视化">知识图谱与可视化</h2>
 <ul>
-<li><a class="project-card" href="https://fanren.kuhung.me/"><span class="project-name">凡人修仙传人物关系图谱</span><span class="project-description">把小说里的人物、门派、地点和事件整理成可交互的关系网，用来看清一部长篇里谁和谁是什么关系。</span><span class="project-domain">fanren.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
-<li><a class="project-card" href="https://meg.kuhung.me"><span class="project-name">后室档案终端 M.E.G.</span><span class="project-description">后室（Backrooms）设定资料的离线镜像，收录层级与实体档案，也可以开始一次 NOCLIP 漫游。终端风格界面。</span><span class="project-domain">meg.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
-<li><a class="project-card" href="https://github.com/kuhung/RAG-in-LangGraph"><span class="project-name">LangGraph RAG 实战脚手架</span><span class="project-description">极简代码跑通文档问答与智能检索，开箱即用，快速搭建可靠的 Agentic RAG 工作流。</span><span class="project-domain">github.com/kuhung/RAG-in-LangGraph <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://fanren.kuhung.me/" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">凡人修仙传人物关系图谱</span><span class="project-description">把小说里的人物、门派、地点和事件整理成可交互的关系网，用来看清一部长篇里谁和谁是什么关系。</span><span class="project-domain">fanren.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://meg.kuhung.me" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">后室档案终端 M.E.G.</span><span class="project-description">后室（Backrooms）设定资料的离线镜像，收录层级与实体档案，也可以开始一次 NOCLIP 漫游。终端风格界面。</span><span class="project-domain">meg.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://github.com/kuhung/RAG-in-LangGraph" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">LangGraph RAG 实战脚手架</span><span class="project-description">极简代码跑通文档问答与智能检索，开箱即用，快速搭建可靠的 Agentic RAG 工作流。</span><span class="project-domain">github.com/kuhung/RAG-in-LangGraph <span aria-hidden="true">↗</span></span></a></li>
 </ul>
 <h2 id="媒体与创作">媒体与创作</h2>
 <ul>
-<li><a class="project-card" href="https://fuji-lut.kuhung.me"><span class="project-name">Fuji LUT for iPhone：富士胶片风格调色</span><span class="project-description">给 iPhone 的 Log 视频和照片用的 LUT，导入之后一键得到胶片质感的颜色。</span><span class="project-domain">fuji-lut.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
-<li><a class="project-card" href="https://av.kuhung.me"><span class="project-name">3D Audio Visualizer：三维音频可视化</span><span class="project-description">上传音频文件或者直接用麦克风，实时生成三维声音波形动画。</span><span class="project-domain">av.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
-<li><a class="project-card" href="https://mpeg-zip.vercel.app"><span class="project-name">MPEG Zip：苹果录音在线压缩</span><span class="project-description">iPhone 录音超过 300M 就传不进 NotebookLM，这个工具压完就能传。</span><span class="project-domain">mpeg-zip.vercel.app <span aria-hidden="true">↗</span></span></a></li>
-<li><a class="project-card" href="https://podcast.kuhung.me"><span class="project-name">Podcast RSS Feed：播客订阅源托管</span><span class="project-description">自动发布和更新播客 RSS，省掉手写 XML 的麻烦。</span><span class="project-domain">podcast.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
-<li><a class="project-card" href="https://xsnap.kuhung.me/"><span class="project-name">XSnap：X（Twitter）推文与连载回复转分享图片</span><span class="project-description">在推文操作栏旁一键打开浏览器本地编辑器，把单条推文或同作者连续回复排成分享卡片与长图，内置壁纸、渐变、毛玻璃与实色样式，支持 1× / 2× PNG 导出。</span><span class="project-domain">xsnap.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://fuji-lut.kuhung.me" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">Fuji LUT for iPhone：富士胶片风格调色</span><span class="project-description">给 iPhone 的 Log 视频和照片用的 LUT，导入之后一键得到胶片质感的颜色。</span><span class="project-domain">fuji-lut.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://av.kuhung.me" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">3D Audio Visualizer：三维音频可视化</span><span class="project-description">上传音频文件或者直接用麦克风，实时生成三维声音波形动画。</span><span class="project-domain">av.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://mpeg-zip.vercel.app" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">MPEG Zip：苹果录音在线压缩</span><span class="project-description">iPhone 录音超过 300M 就传不进 NotebookLM，这个工具压完就能传。</span><span class="project-domain">mpeg-zip.vercel.app <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://podcast.kuhung.me" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">Podcast RSS Feed：播客订阅源托管</span><span class="project-description">自动发布和更新播客 RSS，省掉手写 XML 的麻烦。</span><span class="project-domain">podcast.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://xsnap.kuhung.me/" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">XSnap：X（Twitter）推文与连载回复转分享图片</span><span class="project-description">在推文操作栏旁一键打开浏览器本地编辑器，把单条推文或同作者连续回复排成分享卡片与长图，内置壁纸、渐变、毛玻璃与实色样式，支持 1× / 2× PNG 导出。</span><span class="project-domain">xsnap.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
 </ul>
 <h2 id="学习与趣味工具">学习与趣味工具</h2>
 <ul>
-<li><a class="project-card" href="https://vibe-coding-101.kuhung.me"><span class="project-name">Vibe Coding 实战课：零基础用 AI 一个人做出上线产品</span><span class="project-description">不用懂代码。从配置工具、做出第一版到上线收费，带你用自然语言把真实想法做成能用的独立产品。</span><span class="project-domain">vibe-coding-101.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
-<li><a class="project-card" href="https://sakura.kuhung.me"><span class="project-name">Sakura：日语 EPUB 朗读器</span><span class="project-description">上传本地 EPUB 就能朗读，支持进度保存和选词查词，全程在浏览器里跑，文件不上传。</span><span class="project-domain">sakura.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
-<li><a class="project-card" href="https://tap.kuhung.me/"><span class="project-name">Tap：键盘盲打与词汇记忆训练</span><span class="project-description">一边练打字，一边形成词汇肌肉记忆。专为键盘重度用户设计，支持英语与日语词库。</span><span class="project-domain">tap.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
-<li><a class="project-card" href="https://keda.kuhung.me/"><span class="project-name">出行可达地图：一小时逃离计划</span><span class="project-description">一小时逃离上海 / 北京 / 深圳 / 广州 / 杭州。输入出发地，看 15 分钟到 3 小时车程能到哪些地方，周末不知道去哪的时候用。</span><span class="project-domain">keda.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
-<li><a class="project-card" href="https://h2l.kuhung.me/"><span class="project-name">夯爆了：拖拽式排行榜</span><span class="project-description">输入待排行的内容，拖拽生成 Tier List，排完可以直接分享出去。</span><span class="project-domain">h2l.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
-<li><a class="project-card" href="https://wuzi.kuhung.me/"><span class="project-name">草稿纸 Scratchwork：能手写的在线 AI 草稿纸</span><span class="project-description">打开网页就能用的无限点阵手写草稿纸，支持 Apple Pencil 防手掌误触、停笔就地浮现手写体 AI 批注、高清长图导出与跨设备云同步，提供中英文界面。</span><span class="project-domain">wuzi.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
-<li><a class="project-card" href="https://www.caimaobing.com/"><span class="project-name">每日猜猫病：兽医诊断小游戏</span><span class="project-description">扮演兽医，通过对话和症状图片，在限定回合内判断猫可能得了什么病。</span><span class="project-domain">www.caimaobing.com <span aria-hidden="true">↗</span></span></a></li>
-<li><a class="project-card" href="https://sri.kuhung.me/"><span class="project-name">性压抑指数测试 SRI</span><span class="project-description">性压抑程度的自测量表，给出分数和解读。</span><span class="project-domain">sri.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
-<li><a class="project-card" href="https://github.com/kuhung/jlpt-push"><span class="project-name">JLPT Push：日语语法每日推送</span><span class="project-description">定时把 JLPT 语法知识点推到 iOS / macOS 设备上，不用主动去背。</span><span class="project-domain">github.com/kuhung/jlpt-push <span aria-hidden="true">↗</span></span></a></li>
-<li><a class="project-card" href="https://gta6.kuhung.me/"><span class="project-name">GTA 6 交互大地图与攻略工作台</span><span class="project-description">基于 Rockstar 官方 Leonida 高清底图的双语交互地图，集成赚钱销赃点位、第 1 章避坑核对单、100% 收集打卡与 61 个秘籍速查表。</span><span class="project-domain">gta6.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://vibe-coding-101.kuhung.me" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">Vibe Coding 实战课：零基础用 AI 一个人做出上线产品</span><span class="project-description">不用懂代码。从配置工具、做出第一版到上线收费，带你用自然语言把真实想法做成能用的独立产品。</span><span class="project-domain">vibe-coding-101.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://sakura.kuhung.me" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">Sakura：日语 EPUB 朗读器</span><span class="project-description">上传本地 EPUB 就能朗读，支持进度保存和选词查词，全程在浏览器里跑，文件不上传。</span><span class="project-domain">sakura.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://tap.kuhung.me/" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">Tap：键盘盲打与词汇记忆训练</span><span class="project-description">一边练打字，一边形成词汇肌肉记忆。专为键盘重度用户设计，支持英语与日语词库。</span><span class="project-domain">tap.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://keda.kuhung.me/" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">出行可达地图：一小时逃离计划</span><span class="project-description">一小时逃离上海 / 北京 / 深圳 / 广州 / 杭州。输入出发地，看 15 分钟到 3 小时车程能到哪些地方，周末不知道去哪的时候用。</span><span class="project-domain">keda.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://h2l.kuhung.me/" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">夯爆了：拖拽式排行榜</span><span class="project-description">输入待排行的内容，拖拽生成 Tier List，排完可以直接分享出去。</span><span class="project-domain">h2l.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://wuzi.kuhung.me/" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">草稿纸 Scratchwork：能手写的在线 AI 草稿纸</span><span class="project-description">打开网页就能用的无限点阵手写草稿纸，支持 Apple Pencil 防手掌误触、停笔就地浮现手写体 AI 批注、高清长图导出与跨设备云同步，提供中英文界面。</span><span class="project-domain">wuzi.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://www.caimaobing.com/" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">每日猜猫病：兽医诊断小游戏</span><span class="project-description">扮演兽医，通过对话和症状图片，在限定回合内判断猫可能得了什么病。</span><span class="project-domain">www.caimaobing.com <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://sri.kuhung.me/" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">性压抑指数测试 SRI</span><span class="project-description">性压抑程度的自测量表，给出分数和解读。</span><span class="project-domain">sri.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://github.com/kuhung/jlpt-push" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">JLPT Push：日语语法每日推送</span><span class="project-description">定时把 JLPT 语法知识点推到 iOS / macOS 设备上，不用主动去背。</span><span class="project-domain">github.com/kuhung/jlpt-push <span aria-hidden="true">↗</span></span></a></li>
+<li><a class="project-card" href="https://gta6.kuhung.me/" target="_blank" rel="noopener" data-matrix-surface="projects_card"><span class="project-name">GTA 6 交互大地图与攻略工作台</span><span class="project-description">基于 Rockstar 官方 Leonida 高清底图的双语交互地图，集成赚钱销赃点位、第 1 章避坑核对单、100% 收集打卡与 61 个秘籍速查表。</span><span class="project-domain">gta6.kuhung.me <span aria-hidden="true">↗</span></span></a></li>
 </ul>
 <hr>
 <p>社交媒体全网搜「谷粒粒」，产品有新动向会在那边说。想聊合作或者找工作，邮箱 📮 hi#kuhung.me（@ 替换 #）。</p>
@@ -284,14 +304,17 @@ if (!doNotTrack) {
             margin-top: 28px;
             text-align: left;
         }
+        .dark-theme .footer-inner { border-top-color: #3b3d42; }
+        .dark-theme .footer-col .footer-col-title { color: #e2e3e8; }
+        .dark-theme .footer-col a { color: #a9a9b3; }
+        .dark-theme .footer-col .footer-plain { color: #a0a1aa; }
         @media (max-width: 767px) {
             .footer-inner { padding: 28px 20px 24px; }
             .footer-cols { flex-direction: column; gap: 20px; }
         }
     </style>
     <div class="footer-inner">
-        <div class="footer-cols">
-            <div class="footer-col">
+        <div class="footer-cols"><div class="footer-col">
                 <div class="footer-col-title">产品</div>
                 <a href="/projects/#ai-%e5%b7%a5%e5%85%b7">AI 工具</a><a href="/projects/#%e9%87%8f%e5%8c%96%e4%b8%8e%e9%87%91%e8%9e%8d">量化与金融</a><a href="/projects/#%e9%93%be%e4%b8%8a%e6%95%b0%e6%8d%ae">链上数据</a><a href="/projects/#%e7%9f%a5%e8%af%86%e5%9b%be%e8%b0%b1%e4%b8%8e%e5%8f%af%e8%a7%86%e5%8c%96">知识图谱与可视化</a><a href="/projects/#%e5%aa%92%e4%bd%93%e4%b8%8e%e5%88%9b%e4%bd%9c">媒体与创作</a><a href="/projects/#%e5%ad%a6%e4%b9%a0%e4%b8%8e%e8%b6%a3%e5%91%b3%e5%b7%a5%e5%85%b7">学习与趣味工具</a>
             </div>
@@ -306,13 +329,10 @@ if (!doNotTrack) {
                 <span class="footer-plain"><a href="https://x.com/kuhungio" target="_blank" rel="me noopener">X</a> / <a href="https://github.com/kuhung" target="_blank" rel="me noopener">GitHub</a></span>
                 <span class="footer-plain"><a href="https://www.zhihu.com/people/kuhungio" target="_blank" rel="me noopener">知乎</a> / <a href="https://www.xiaohongshu.com/user/profile/5c963e85000000001000a0a4" target="_blank" rel="me noopener">小红书</a></span>
                 <a href="/images/post/wechat.JPG" target="_blank" rel="noopener">微信公众号</a>
-            </div>
-        </div>
+            </div></div>
         <div class="copyright">
             &copy;
-            <span itemprop="copyrightYear">2016 &ndash; 2026</span>
-            <span class="author" itemprop="copyrightHolder"><a href="https://kuhung.me/">谷粒</a></span>
-            
+            <span itemprop="copyrightYear">2016 &ndash; 2026</span><span class="author" itemprop="copyrightHolder"><a href="https://kuhung.me/">谷粒</a></span>
             &middot; Powered by <a href="https://gohugo.io/" target="_blank" rel="external nofollow">Hugo</a> &amp; <a href="https://github.com/liuzc/leaveit" target="_blank" rel="external nofollow">LeaveIt</a>
         </div>
     </div>
@@ -339,12 +359,13 @@ if (!doNotTrack) {
 
     
     
-    <script src="/js/vendor_no_gallery.min.js" async=""></script>
+    <script src="/js/vendor_no_gallery.min.44481caebbc037838caa6db2424984fabe9e33286387c294df0edf8270ef89e3.js" defer></script>
     
   
 
 
 
+<script defer src="/js/matrix-tracking.js"></script>
 
      </div>
   </body>

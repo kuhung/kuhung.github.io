@@ -54,7 +54,7 @@ if (!doNotTrack) {
     
   
   <link rel="stylesheet" href="/font/iconfont.css">
-  <link rel="stylesheet" href="/css/main.min.3d1203d794d803e6ea942db37a5bd792a3dfe3f594062234c5460c5e472575d5.css">
+  <link rel="stylesheet" href="/css/main.min.ea8d971fe36631eeb1d78cd2bef409b21fdcb79449f3ece31adbdf2dbbf4bd59.css">
 
 
   
@@ -76,16 +76,22 @@ if (!doNotTrack) {
         <nav class="navbar">
     <div class="container">
         <div class="navbar-header header-logo">
-        	<a href="https://kuhung.me/">谷粒 kuhung</a>
+            <a href="https://kuhung.me/">谷粒 kuhung</a>
         </div>
         <div class="menu navbar-right">
                 
                 
+                
                 <a class="menu-item" href="/projects/" title="">产品</a>
+                
+                
                 
                 <a class="menu-item" href="/posts/" title="">文章</a>
                 
+                
+                
                 <a class="menu-item" href="/about/" title="">关于</a>
+                
                 
         </div>
     </div>
@@ -102,11 +108,17 @@ if (!doNotTrack) {
           <div class="menu" id="mobile-menu">
                 
                 
+                
                 <a class="menu-item" href="/projects/" title="">产品</a>
+                
+                
                 
                 <a class="menu-item" href="/posts/" title="">文章</a>
                 
+                
+                
                 <a class="menu-item" href="/about/" title="">关于</a>
+                
                 
         </div>
     </div>
@@ -153,6 +165,14 @@ if (!doNotTrack) {
         color: #4a4b50;
         font-size: 15px;
         line-height: 1.9;
+    }
+    .site-lead a.site-subtitle-link {
+        color: inherit;
+        border-bottom: 1px dashed rgba(74, 75, 80, .35);
+    }
+    .site-lead a.site-subtitle-link:hover {
+        color: #2d96bd;
+        border-bottom-color: #2d96bd;
     }
     .hero-actions {
         display: flex;
@@ -208,8 +228,11 @@ if (!doNotTrack) {
         border: 1px solid #eee;
         padding: 18px 16px 16px;
         box-sizing: border-box;
+        transition: border-color .2s ease;
     }
-    .product-card .product-name { font-size: 16px; font-weight: 600; line-height: 1.5; }
+    .product-card:hover { border-color: #2d96bd; }
+    .product-card .product-name { font-size: 16px; font-weight: 600; line-height: 1.5; color: #161209; }
+    .product-card:hover .product-name { color: #2d96bd; }
     .product-card .product-tagline { font-size: 13px; color: #87878d; margin-top: 2px; }
     .product-card .product-desc { font-size: 13px; color: #4a4b50; line-height: 1.75; margin-top: 10px; }
     .product-card .product-domain { font-size: 12px; color: #2d96bd; margin-top: auto; padding-top: 12px; word-break: break-all; }
@@ -221,7 +244,8 @@ if (!doNotTrack) {
         padding: 11px 0;
         border-top: 1px solid #eee;
     }
-    .product-row .product-name { font-size: 14px; font-weight: 600; flex: 0 0 auto; }
+    .product-row .product-name { font-size: 14px; font-weight: 600; flex: 0 0 auto; color: #161209; transition: color .2s ease; }
+    .product-row:hover .product-name { color: #2d96bd; }
     .product-row .product-tagline { font-size: 13px; color: #87878d; flex: 1 1 auto; line-height: 1.7; }
     .product-row .product-domain { font-size: 12px; color: #a9a9b3; flex: 0 0 auto; }
     .section-more {
@@ -259,6 +283,33 @@ if (!doNotTrack) {
     .home-post-item .home-post-meta a { font-size: 12px; color: #2d96bd; }
     .home-post-item .home-post-meta a:hover { color: #ef3982; }
     .home-posts-more { border-top: 1px solid #eee; padding-top: 20px; }
+    .home-posts-more .lk { font-size: 14px; color: #2d96bd; }
+    .home-posts-more .lk:hover { color: #ef3982; }
+    .dark-theme .site-title .site-title-sub,
+    .dark-theme .site-lead,
+    .dark-theme .product-card .product-desc,
+    .dark-theme .product-card .product-tagline,
+    .dark-theme .product-row .product-tagline,
+    .dark-theme .home-section .section-note,
+    .dark-theme .home-post-item .post-summary { color: #a9a9b3; }
+    .dark-theme .product-card .product-name,
+    .dark-theme .product-row .product-name,
+    .dark-theme .hero-actions .hero-cta-secondary { color: #e2e3e8; }
+    .dark-theme .product-card .product-domain,
+    .dark-theme .product-card:hover .product-name,
+    .dark-theme .product-row:hover .product-name,
+    .dark-theme .site-lead a.site-subtitle-link:hover,
+    .dark-theme .section-more .lk,
+    .dark-theme .home-posts-more .lk,
+    .dark-theme .home-post-item .home-post-meta a { color: #58b4d6; }
+    .dark-theme .product-row .product-domain,
+    .dark-theme .section-more .more-note,
+    .dark-theme .home-post-item .home-post-meta { color: #a0a1aa; }
+    .dark-theme .product-card,
+    .dark-theme .hero-actions .hero-cta-secondary { border-color: #3b3d42; }
+    .dark-theme .product-row,
+    .dark-theme .home-post-item,
+    .dark-theme .home-posts-more { border-top-color: #3b3d42; }
 
     @media (max-width: 767px) {
          
@@ -303,7 +354,7 @@ if (!doNotTrack) {
         
         
         <h1 class="site-title">谷粒 kuhung</h1>
-        <p class="site-lead" style="margin-top: 8px;">AI 博主 · 算法专家 · ENFJ</p>
+        <p class="site-lead" style="margin-top: 8px;"><a class="site-subtitle-link" href="/about/">AI 博主 · 算法专家 · ENFJ</a></p>
         
         <div class="hero-actions">
             <a class="hero-cta-primary" href="/projects/">看全部产品 &rarr;</a>
@@ -472,22 +523,19 @@ document.addEventListener('click', function(e) {
         <h2><span class="hash">#</span>精选产品</h2>
         
         <div class="product-grid">
-            
-            <a class="product-card" href="https://vibe-coding-101.kuhung.me">
+            <a class="product-card" href="https://vibe-coding-101.kuhung.me" target="_blank" rel="noopener" data-matrix-surface="home_featured_card">
                 <div class="product-name">Vibe Coding 实战课</div>
                 <div class="product-tagline">零基础用 AI 一个人做出上线产品</div>
                 <div class="product-desc">不用懂代码。从配置工具、做出第一版到上线收费，带你用自然语言把真实想法做成能用的独立产品。</div>
                 <div class="product-domain">vibe-coding-101.kuhung.me &nearr;</div>
             </a>
-            
-            <a class="product-card" href="https://www.traktoken.com/">
+            <a class="product-card" href="https://www.traktoken.com/" target="_blank" rel="noopener" data-matrix-surface="home_featured_card">
                 <div class="product-name">TrakToken</div>
                 <div class="product-tagline">大模型 API 价格与性价比对比</div>
                 <div class="product-desc">每天追踪 60&#43; 厂商、近 700 个模型的输入输出价格与性价比。按你的真实用量算月费，选型不花冤枉钱。</div>
                 <div class="product-domain">www.traktoken.com &nearr;</div>
             </a>
-            
-            <a class="product-card" href="https://www.pagegrok.org">
+            <a class="product-card" href="https://www.pagegrok.org" target="_blank" rel="noopener" data-matrix-surface="home_featured_card">
                 <div class="product-name">PageGrok</div>
                 <div class="product-tagline">浏览器 AI 总结侧边栏</div>
                 <div class="product-desc">装完就能用，无需注册与 API Key。在侧边栏一键总结长文、框选重点提问，不离开网页直接问懂它。</div>
@@ -496,38 +544,32 @@ document.addEventListener('click', function(e) {
             
         </div>
         <div class="product-rows">
-            
-            <a class="product-row" href="https://www.quantfull.com">
+            <a class="product-row" href="https://www.quantfull.com" target="_blank" rel="noopener" data-matrix-surface="home_featured_row">
                 <span class="product-name">QuantFull</span>
                 <span class="product-tagline">系统化量化投研知识库</span>
                 <span class="product-domain">www.quantfull.com</span>
             </a>
-            
-            <a class="product-row" href="https://benchmark-for-llm.kuhung.me">
+            <a class="product-row" href="https://benchmark-for-llm.kuhung.me" target="_blank" rel="noopener" data-matrix-surface="home_featured_row">
                 <span class="product-name">LLM Benchmark</span>
                 <span class="product-tagline">大模型推理测速工具</span>
                 <span class="product-domain">benchmark-for-llm.kuhung.me</span>
             </a>
-            
-            <a class="product-row" href="https://v.quantfull.com">
+            <a class="product-row" href="https://v.quantfull.com" target="_blank" rel="noopener" data-matrix-surface="home_featured_row">
                 <span class="product-name">Alpha101 因子三维图谱</span>
                 <span class="product-tagline">把 101 个量化因子做成可旋转缩放的三维图谱</span>
                 <span class="product-domain">v.quantfull.com</span>
             </a>
-            
-            <a class="product-row" href="https://fanren.kuhung.me/">
+            <a class="product-row" href="https://fanren.kuhung.me/" target="_blank" rel="noopener" data-matrix-surface="home_featured_row">
                 <span class="product-name">凡人修仙传人物关系图谱</span>
                 <span class="product-tagline">把小说里的人物、门派、地点和事件整理成可交互的关系网。</span>
                 <span class="product-domain">fanren.kuhung.me</span>
             </a>
-            
-            <a class="product-row" href="https://keda.kuhung.me/">
+            <a class="product-row" href="https://keda.kuhung.me/" target="_blank" rel="noopener" data-matrix-surface="home_featured_row">
                 <span class="product-name">出行可达地图</span>
                 <span class="product-tagline">一小时逃离上海 / 北京 / 深圳 / 广州 / 杭州</span>
                 <span class="product-domain">keda.kuhung.me</span>
             </a>
-            
-            <a class="product-row" href="https://gta6.kuhung.me/">
+            <a class="product-row" href="https://gta6.kuhung.me/" target="_blank" rel="noopener" data-matrix-surface="home_featured_row">
                 <span class="product-name">GTA 6 Leonida 交互地图</span>
                 <span class="product-tagline">查看地图点位、游戏攻略和 100% 完成清单</span>
                 <span class="product-domain">gta6.kuhung.me</span>
@@ -535,7 +577,7 @@ document.addEventListener('click', function(e) {
             
         </div>
         <p class="section-more">
-            <a class="lk" href="/projects/">查看全部 33 个产品 &rarr;</a>
+            <a class="lk" href="/projects/">查看全部 36 个产品 &rarr;</a>
             <span class="more-note">按 AI 工具、量化、链上等六类整理</span>
         </p>
     </div>
@@ -611,7 +653,7 @@ document.addEventListener('click', function(e) {
             
         </div>
         <p class="home-posts-more">
-            <a class="lk" href="/posts/" style="font-size: 14px; color: #2d96bd;">查看全部 218 篇文章 &rarr;</a>
+            <a class="lk" href="/posts/">查看全部 218 篇文章 &rarr;</a>
         </p>
     </div>
 </div>
@@ -658,14 +700,17 @@ document.addEventListener('click', function(e) {
             margin-top: 28px;
             text-align: left;
         }
+        .dark-theme .footer-inner { border-top-color: #3b3d42; }
+        .dark-theme .footer-col .footer-col-title { color: #e2e3e8; }
+        .dark-theme .footer-col a { color: #a9a9b3; }
+        .dark-theme .footer-col .footer-plain { color: #a0a1aa; }
         @media (max-width: 767px) {
             .footer-inner { padding: 28px 20px 24px; }
             .footer-cols { flex-direction: column; gap: 20px; }
         }
     </style>
     <div class="footer-inner">
-        <div class="footer-cols">
-            <div class="footer-col">
+        <div class="footer-cols"><div class="footer-col">
                 <div class="footer-col-title">产品</div>
                 <a href="/projects/#ai-%e5%b7%a5%e5%85%b7">AI 工具</a><a href="/projects/#%e9%87%8f%e5%8c%96%e4%b8%8e%e9%87%91%e8%9e%8d">量化与金融</a><a href="/projects/#%e9%93%be%e4%b8%8a%e6%95%b0%e6%8d%ae">链上数据</a><a href="/projects/#%e7%9f%a5%e8%af%86%e5%9b%be%e8%b0%b1%e4%b8%8e%e5%8f%af%e8%a7%86%e5%8c%96">知识图谱与可视化</a><a href="/projects/#%e5%aa%92%e4%bd%93%e4%b8%8e%e5%88%9b%e4%bd%9c">媒体与创作</a><a href="/projects/#%e5%ad%a6%e4%b9%a0%e4%b8%8e%e8%b6%a3%e5%91%b3%e5%b7%a5%e5%85%b7">学习与趣味工具</a>
             </div>
@@ -680,13 +725,10 @@ document.addEventListener('click', function(e) {
                 <span class="footer-plain"><a href="https://x.com/kuhungio" target="_blank" rel="me noopener">X</a> / <a href="https://github.com/kuhung" target="_blank" rel="me noopener">GitHub</a></span>
                 <span class="footer-plain"><a href="https://www.zhihu.com/people/kuhungio" target="_blank" rel="me noopener">知乎</a> / <a href="https://www.xiaohongshu.com/user/profile/5c963e85000000001000a0a4" target="_blank" rel="me noopener">小红书</a></span>
                 <a href="/images/post/wechat.JPG" target="_blank" rel="noopener">微信公众号</a>
-            </div>
-        </div>
+            </div></div>
         <div class="copyright">
             &copy;
-            <span itemprop="copyrightYear">2016 &ndash; 2026</span>
-            <span class="author" itemprop="copyrightHolder"><a href="https://kuhung.me/">谷粒</a></span>
-            
+            <span itemprop="copyrightYear">2016 &ndash; 2026</span><span class="author" itemprop="copyrightHolder"><a href="https://kuhung.me/">谷粒</a></span>
             &middot; Powered by <a href="https://gohugo.io/" target="_blank" rel="external nofollow">Hugo</a> &amp; <a href="https://github.com/liuzc/leaveit" target="_blank" rel="external nofollow">LeaveIt</a>
         </div>
     </div>
@@ -711,10 +753,11 @@ document.addEventListener('click', function(e) {
 
 
     
-    <script src="/js/vendor_main.min.js" async=""></script>
+    <script src="/js/vendor_main.min.b8a74b17ba4188b4348a5f5cd605f5d0fe3c3236d6f0344380ee2ffec171902b.js" defer></script>
 
 
 
+<script defer src="/js/matrix-tracking.js"></script>
 
      </div>
   </body>
